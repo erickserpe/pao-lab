@@ -63,7 +63,6 @@ O acompanhamento detalhado do status dos Indicadores de Desempenho (IDs) e Resul
 
 📄 **[Acessar Checklist de Funcionalidades e IDs (RAs)](docs/checklist.md)**
 
-
 ---
 
 ## ✅ Checklist da Atividade 06
@@ -75,7 +74,7 @@ O acompanhamento detalhado do status dos Indicadores de Desempenho (IDs) e Resul
 - [x] Instalei jquery e uuid como dependências de produção
 - [x] Instalei gh-pages como dependência de desenvolvimento
 - [x] Fiz commit e push para a branch main
-  
+
 ---
 
 ## ⚙️ Instruções de Execução

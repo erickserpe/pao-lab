@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pão Lab - Painel do Padeiro</title>
+    <!-- Bootstrap 5.3 Local -->
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Pão Lab Custom Styles & Tokens -->
+    <link rel="stylesheet" href="css/custom.css" />
+    
+    <!-- Fontes e Ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+      .fill-1 { font-variation-settings: 'FILL' 1; }
+    </style>
+  </head>
+  <body class="lab-grid-texture">
+    <!-- Layout Wrapper: d-flex on desktop, standard on mobile -->
+    <div class="d-lg-flex w-100 min-vh-100">
+      
+      <!-- ============================================== -->
+      <!-- NAVEGAÇÃO LATERAL (DESKTOP)                    -->
+      <!-- ============================================== -->
+      <aside class="desktop-sidebar p-3 d-none d-lg-flex flex-column justify-content-between" style="width: 280px; flex-shrink: 0; background: var(--pl-brown-surface); border-right: 1px solid var(--pl-brown-100); height: 100vh; position: sticky; top: 0;">
+        <div>
+          <!-- Brand -->
+          <div class="d-flex align-items-center gap-2 mb-4 pb-3 border-bottom border-secondary-subtle">
+            <div class="bg-white p-2 rounded shadow-sm d-flex align-items-center justify-content-center" style="width: 42px; height: 42px">
+              <span class="material-symbols-outlined fs-3" style="color: var(--pl-brown-700)">science</span>
+            </div>
+            <div>
+              <h1 class="font-heading fs-5 fw-bold m-0 lh-1" style="color: var(--pl-brown-900)">Pão Lab</h1>
+              <small class="font-mono text-muted" style="font-size: 0.7rem">Diário de Fermentação</small>
+            </div>
+          </div>
+
+          <!-- Links de Navegação -->
+          <nav class="d-flex flex-column gap-1 font-heading">
+            <a href="painel.html" class="desktop-nav-link active rounded p-2 text-decoration-none d-flex align-items-center gap-2" style="background: var(--pl-brown-100); color: var(--pl-brown-900); font-weight: 600;">
+              <span class="material-symbols-outlined">dashboard</span>
+              <span>Painel</span>
+            </a>
+            <a href="novo-experimento.html" class="desktop-nav-link rounded p-2 text-decoration-none d-flex align-items-center gap-2 text-muted">
+              <span class="material-symbols-outlined">add_circle</span>
+              <span>Novo Experimento</span>
+            </a>
+            <a href="laboratorio.html" class="desktop-nav-link rounded p-2 text-decoration-none d-flex align-items-center gap-2 text-muted">
+              <span class="material-symbols-outlined">science</span>
+              <span>Laboratório</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Módulo Fermento Mãe / Status do Levain -->
+        <div>
+          <div class="pl-card p-3 mb-3 bg-white border rounded" style="font-size: 0.8rem">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="fw-bold text-uppercase" style="font-size: 0.65rem; color: var(--pl-green-800)">Fermento Mãe</span>
+              <span class="pl-badge pl-badge-success py-0 px-1 font-mono rounded bg-success bg-opacity-10 text-success" style="font-size: 0.65rem;">100% Hidr.</span>
+            </div>
+            <div class="fw-semibold text-truncate" style="color: var(--pl-brown-900)">Levain San Francisco</div>
+            <small class="text-muted d-block font-mono mt-1" style="font-size: 0.7rem">Alimentado há 4h &bull; Pico ativo</small>
+          </div>
+
+          <!-- Usuário / Padeiro -->
+          <div class="d-flex align-items-center justify-content-between pt-2 border-top border-secondary-subtle">
+            <div class="d-flex align-items-center gap-2">
+              <div class="rounded-circle bg-white border p-1 d-flex align-items-center justify-content-center text-primary" style="width: 34px; height: 34px">
+                <span class="material-symbols-outlined fs-5" style="color: var(--pl-brown-700);">person</span>
+              </div>
+              <div>
+                <span class="fw-bold d-block text-dark font-heading" style="font-size: 0.8rem">Erick Serpe</span>
+                <small class="text-muted font-mono" style="font-size: 0.7rem">Padeiro Artesanal</small>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-muted fs-6">more_vert</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ============================================== -->
+      <!-- MOBILE SHELL & MAIN CONTENT                    -->
+      <!-- ============================================== -->
+      <div class="flex-grow-1 d-flex flex-column" style="max-width: 100vw; overflow-x: hidden;">
+        
+        <!-- TOPBAR MOBILE -->
+        <header class="d-lg-none d-flex align-items-center justify-content-between p-3 bg-white border-bottom sticky-top shadow-sm z-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="material-symbols-outlined fs-4" style="color: var(--pl-brown-700)">science</span>
+            <div>
+              <span class="font-heading fw-bold fs-5 d-block lh-1" style="color: var(--pl-brown-900)">Pão Lab</span>
+              <span class="pl-badge pl-badge-success font-mono bg-success bg-opacity-10 text-success rounded px-1" style="font-size: 0.65rem">Diário Técnico</span>
+            </div>
+          </div>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn btn-sm p-1 text-secondary" type="button" aria-label="Ajustes">
+              <span class="material-symbols-outlined fs-5">tune</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- TOPBAR DESKTOP -->
+        <header class="d-none d-lg-flex justify-content-between align-items-center px-4 py-3 bg-white border-bottom">
+          <div class="d-flex align-items-center gap-3">
+            <span class="font-mono text-muted" style="font-size: 0.8rem">Bancada &bull; Laboratório Técnico</span>
+            <span class="text-muted">/</span>
+            <span class="fw-semibold font-heading" style="font-size: 0.85rem; color: var(--pl-brown-900)">Painel do Padeiro</span>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="pl-badge pl-badge-teal font-mono bg-info bg-opacity-10 text-info rounded px-2 py-1 d-flex align-items-center gap-1">
+              <span class="material-symbols-outlined fs-6">cloud_sync</span>
+              Open-Meteo: 24.5°C &bull; 68% UR
+            </span>
+          </div>
+        </header>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="flex-grow-1 p-3 p-lg-4 px-lg-5 d-flex flex-column gap-3 gap-lg-4 mb-5 mb-lg-0">
+          
+          <!-- Header Desktop (Hidden on mobile) -->
+          <div class="d-none d-lg-flex justify-content-between align-items-end mb-2">
+            <div>
+              <span class="pl-badge pl-badge-category font-mono mb-2 bg-light text-dark rounded px-2 py-1 border">Visão Geral &bull; 2026</span>
+              <h1 class="font-heading display-6 fw-bold m-0" style="color: var(--pl-brown-900)">Painel do Padeiro</h1>
+              <p class="text-muted m-0 mt-1 font-inter">Acompanhamento contínuo de fermentações, bio-clima e notas sensoriais.</p>
+            </div>
+            <a href="novo-experimento.html" class="btn btn-pl-primary d-flex align-items-center gap-2 shadow-sm text-white rounded font-heading" style="background: var(--pl-brown-700);">
+              <span class="material-symbols-outlined fs-5">add_circle</span>
+              <span>Novo Experimento</span>
+            </a>
+          </div>
+
+          <!-- 2-Column Grid for Desktop / Stacked for Mobile -->
+          <div class="row g-3 g-lg-4">
+            
+            <!-- Coluna 1: Atmosfera -->
+            <div class="col-12 col-lg-6">
+              <section class="pl-climate-module p-3 p-lg-4 h-100 position-relative overflow-hidden bg-white border rounded shadow-sm" aria-label="Atmosfera da Bancada">
+                <div class="d-flex align-items-center justify-content-between pb-2 mb-lg-3 border-bottom border-teal-subtle">
+                  <div class="d-flex align-items-center gap-1 gap-lg-2">
+                    <span class="material-symbols-outlined fs-5 text-teal">thermostat</span>
+                    <h2 class="font-mono fs-6 fw-bold text-uppercase m-0" style="font-size: 0.75rem; letter-spacing: 0.05em">Atmosfera da Bancada</h2>
+                  </div>
+                  <span class="pl-badge bg-white text-teal font-mono border rounded px-1 px-lg-2 py-1 d-flex align-items-center shadow-sm" style="color: var(--pl-teal-800); font-size: 0.7rem">
+                    <span class="spinner-grow spinner-grow-sm me-1" style="width: 6px; height: 6px; color: var(--pl-teal-800)" role="status"></span>
+                    <span class="d-none d-lg-inline">Open-Meteo Sincronizado</span>
+                    <span class="d-lg-none">Ativo</span>
+                  </span>
+                </div>
+
+                <div class="row g-2 g-lg-3 pt-2 pt-lg-0 text-center text-sm-start font-inter">
+                  <!-- Temperatura -->
+                  <div class="col-6">
+                    <div class="bg-light p-2 p-lg-3 rounded-3 shadow-sm d-flex flex-column flex-lg-row align-items-center gap-2 gap-lg-3 h-100">
+                      <div class="bg-white rounded-circle p-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 38px; height: 38px; min-width: 38px;">
+                        <span class="material-symbols-outlined" style="color: var(--pl-teal-800)">device_thermostat</span>
+                      </div>
+                      <div>
+                        <small class="text-uppercase fw-semibold d-block text-muted font-mono" style="font-size: 0.65rem;">Temp. Ambiente</small>
+                        <div class="metric-val fs-4 fs-lg-3 lh-1 fw-bold text-dark">24.5<span class="fs-6 fw-normal ms-1">°C</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- Umidade -->
+                  <div class="col-6">
+                    <div class="bg-light p-2 p-lg-3 rounded-3 shadow-sm d-flex flex-column flex-lg-row align-items-center gap-2 gap-lg-3 h-100">
+                      <div class="bg-white rounded-circle p-2 d-flex align-items-center justify-content-center shadow-sm" style="width: 38px; height: 38px; min-width: 38px;">
+                        <span class="material-symbols-outlined" style="color: var(--pl-teal-800)">water_drop</span>
+                      </div>
+                      <div>
+                        <small class="text-uppercase fw-semibold d-block text-muted font-mono" style="font-size: 0.65rem;">Umidade do Ar</small>
+                        <div class="metric-val fs-4 fs-lg-3 lh-1 fw-bold text-dark">68<span class="fs-6 fw-normal ms-1">%</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between pt-2 mt-2 mt-lg-3 border-top border-teal-subtle font-mono" style="font-size: 0.75rem">
+                  <span class="d-flex align-items-center gap-1 fw-medium text-success">
+                    <span class="material-symbols-outlined fs-6">check_circle</span>
+                    <span class="d-none d-lg-inline">Condição ideal de fermentação</span>
+                    <span class="d-lg-none">Condição ideal</span>
+                  </span>
+                  <span class="text-muted">Curitiba - PR</span>
+                </div>
+              </section>
+            </div>
+
+            <!-- Coluna 2: Métricas Rápidas -->
+            <div class="col-12 col-lg-6">
+              <div class="row g-2 g-lg-3 h-100">
+                <div class="col-6">
+                  <div class="pl-card p-3 p-lg-4 h-100 bg-white border rounded shadow-sm d-flex flex-column justify-content-between">
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                      <span class="fw-bold text-uppercase text-muted font-mono" style="font-size: 0.7rem">Fornadas</span>
+                      <span class="material-symbols-outlined fs-5 fs-lg-4" style="color: var(--pl-brown-500)">bakery_dining</span>
+                    </div>
+                    <div>
+                      <div class="d-flex align-items-baseline gap-1">
+                        <span class="font-mono fs-2 fs-lg-1 fw-bold lh-1" style="color: var(--pl-brown-900)">28</span>
+                        <small class="text-muted font-mono d-lg-none">lotes</small>
+                      </div>
+                      <small class="text-muted d-block mt-1 font-mono" style="font-size: 0.7rem">Registradas em livro</small>
+                    </div>
+                    <div class="progress d-none d-lg-flex mt-3" style="height: 6px">
+                      <div class="progress-bar" style="width: 78%; background-color: var(--pl-brown-700)"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="pl-card p-3 p-lg-4 h-100 bg-white border rounded shadow-sm d-flex flex-column justify-content-between">
+                    <div class="d-flex justify-content-between align-items-start mb-1">
+                      <span class="fw-bold text-uppercase text-muted font-mono" style="font-size: 0.7rem">Nota Média</span>
+                      <span class="material-symbols-outlined fs-5 fs-lg-4 text-warning fill-1">star</span>
+                    </div>
+                    <div>
+                      <div class="d-flex align-items-baseline gap-1">
+                        <span class="font-mono fs-2 fs-lg-1 fw-bold lh-1" style="color: var(--pl-brown-900)">4.8</span>
+                        <small class="text-muted font-mono">/ 5.0</small>
+                      </div>
+                      <small class="text-muted d-block mt-1 font-mono" style="font-size: 0.7rem">Avaliação sensorial</small>
+                    </div>
+                    <div class="d-none d-lg-flex justify-content-between font-mono mt-3" style="font-size: 0.7rem; color: var(--pl-brown-900)">
+                      <span>Miolo: <strong>4.9</strong></span>
+                      <span>Crosta: <strong>4.7</strong></span>
+                      <span>Alvéolos: <strong>4.8</strong></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile Only: CTA Novo Experimento -->
+          <a href="novo-experimento.html" class="d-lg-none btn btn-pl-primary d-flex align-items-center justify-content-center gap-2 py-3 shadow text-white rounded font-heading" style="background: var(--pl-brown-700);">
+            <span class="material-symbols-outlined fs-5">add_circle</span>
+            <span>Registrar Nova Fornada</span>
+          </a>
+
+          <!-- Favorito Recente -->
+          <section aria-labelledby="fav-heading" class="mt-2 mt-lg-4">
+            <div class="d-flex justify-content-between align-items-center mb-2 mb-lg-3">
+              <h2 id="fav-heading" class="font-heading fs-6 fs-lg-4 fw-bold m-0" style="color: var(--pl-brown-900)">Favorito Recente</h2>
+              <span class="pl-badge pl-badge-amber font-mono bg-warning bg-opacity-25 text-dark rounded px-2 py-1" style="font-size: 0.65rem">Destaque</span>
+            </div>
+
+            <div class="pl-card pl-card-hover p-3 p-lg-4 bg-white border rounded shadow-sm position-relative">
+              <div class="row g-3 g-lg-4 align-items-center">
+                <div class="col-12 col-lg-8">
+                  <div class="d-flex justify-content-between align-items-start d-lg-flex align-items-lg-center gap-lg-2 mb-lg-2">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                      <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Sourdough</span>
+                      <span class="d-none d-lg-flex text-danger align-items-center gap-1 font-mono" style="font-size: 0.75rem">
+                        <span class="material-symbols-outlined fs-6 fill-1">favorite</span> Favorito
+                      </span>
+                      <span class="d-none d-lg-block text-muted font-mono" style="font-size: 0.75rem">Lote #028 &bull; 25/08/2026</span>
+                    </div>
+                    <span class="d-lg-none material-symbols-outlined text-danger fill-1 fs-5">favorite</span>
+                  </div>
+
+                  <h3 class="font-heading fs-5 display-6-lg fw-bold mt-2 mt-lg-0 mb-1 mb-lg-2">
+                    <a href="detalhes-experimento.html" class="text-decoration-none" style="color: var(--pl-brown-900)">Sourdough Rústico 78%</a>
+                  </h3>
+                  
+                  <small class="text-muted d-block d-lg-none mt-1 font-inter">Farinha Anaconda T1 + Integral</small>
+                  <p class="text-muted mb-3 d-none d-lg-block font-inter" style="font-size: 0.95rem">
+                    Farinha Anaconda Tipo 1 + 20% Trigo Integral Moagem em Pedra. Autólise prolongada de 45 minutos e fermentação a frio por 14 horas em banneton oval.
+                  </p>
+
+                  <!-- Grade de Parâmetros -->
+                  <div class="row g-2 mt-2 pt-2 border-top d-lg-none">
+                    <div class="col-6 font-mono" style="font-size: 0.8rem">
+                      <span class="text-muted d-block" style="font-size: 0.7rem">Hidratação</span>
+                      <span class="fw-bold" style="color: var(--pl-brown-700)">78%</span>
+                    </div>
+                    <div class="col-6 font-mono" style="font-size: 0.8rem">
+                      <span class="text-muted d-block" style="font-size: 0.7rem">Fermentação</span>
+                      <span class="fw-bold" style="color: var(--pl-brown-700)">18h</span>
+                    </div>
+                  </div>
+
+                  <div class="d-none d-lg-flex flex-wrap gap-3 font-mono text-muted mb-3" style="font-size: 0.85rem">
+                    <div class="bg-light px-3 py-2 rounded border">
+                      <span class="d-block text-muted" style="font-size: 0.7rem">Hidratação</span>
+                      <strong class="fs-5" style="color: var(--pl-brown-700)">78%</strong>
+                    </div>
+                    <div class="bg-light px-3 py-2 rounded border">
+                      <span class="d-block text-muted" style="font-size: 0.7rem">Fermentação Total</span>
+                      <strong class="fs-5" style="color: var(--pl-brown-700)">18h</strong>
+                    </div>
+                    <div class="bg-light px-3 py-2 rounded border">
+                      <span class="d-block text-muted" style="font-size: 0.7rem">Clima Registrado</span>
+                      <strong class="fs-5 text-teal" style="color: var(--pl-teal-800)">19.5°C &bull; 82%</strong>
+                    </div>
+                  </div>
+
+                  <!-- Clima & Avaliação -->
+                  <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
+                    <div class="d-lg-none pl-badge pl-badge-teal font-mono bg-info bg-opacity-10 text-info rounded px-2 py-1">
+                      <span class="material-symbols-outlined fs-6 align-middle">thermostat</span> 19.5°C
+                    </div>
+                    <div class="d-flex align-items-center gap-1 d-lg-gap-4 w-100 d-lg-flex">
+                      <div class="d-flex align-items-center gap-1">
+                        <span class="material-symbols-outlined text-warning fill-1 fs-6 fs-lg-5">star</span>
+                        <span class="material-symbols-outlined text-warning fill-1 d-none d-lg-inline">star</span>
+                        <span class="material-symbols-outlined text-warning fill-1 d-none d-lg-inline">star</span>
+                        <span class="material-symbols-outlined text-warning fill-1 d-none d-lg-inline">star</span>
+                        <span class="material-symbols-outlined text-warning fill-1 d-none d-lg-inline">star</span>
+                        <span class="font-mono fw-bold ms-1" style="color: var(--pl-amber-700)">5.0</span>
+                        <span class="d-none d-lg-inline ms-1 fw-bold text-muted font-mono" style="font-size: 0.8rem">Geral</span>
+                      </div>
+                      <span class="d-none d-lg-inline text-muted font-mono ms-4" style="font-size: 0.8rem">Miolo: <strong>5.0</strong></span>
+                      <span class="d-none d-lg-inline text-muted font-mono ms-3" style="font-size: 0.8rem">Crosta: <strong>4.8</strong></span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="d-none d-lg-block col-lg-4 text-center text-lg-end">
+                  <div class="p-3 bg-light rounded border mb-3 d-inline-block w-100 text-center">
+                    <span class="material-symbols-outlined fs-1 text-muted">bakery_dining</span>
+                    <div class="font-mono text-muted small mt-2">Salto de Forno Impecável &bull; Alveolagem Aberta</div>
+                  </div>
+                  <a href="detalhes-experimento.html" class="btn btn-pl-primary w-100 py-3 d-flex align-items-center justify-content-center gap-2 text-white rounded font-heading" style="background: var(--pl-brown-700);">
+                    <span>Ver Ficha Técnica</span>
+                    <span class="material-symbols-outlined fs-5">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Seção Experimentos Recentes -->
+          <section aria-labelledby="recentes-heading" class="mt-3 mt-lg-5">
+            <div class="d-flex justify-content-between align-items-center mb-2 mb-lg-4">
+              <h2 id="recentes-heading" class="font-heading fs-6 fs-lg-4 fw-bold m-0" style="color: var(--pl-brown-900)">Experimentos Recentes</h2>
+              <a href="laboratorio.html" class="font-mono text-decoration-none fw-semibold" style="font-size: 0.75rem; color: var(--pl-brown-700)">
+                <span class="d-none d-lg-inline">Acessar todo o acervo do Laboratório</span>
+                <span class="d-lg-none">Ver todos</span> &rarr;
+              </a>
+            </div>
+
+            <div class="row g-2 g-lg-4">
+              <!-- Card 1 -->
+              <div class="col-12 col-lg-4">
+                <article class="pl-card pl-card-hover p-3 p-lg-4 h-100 bg-white border rounded shadow-sm d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Baguete</span>
+                      <div class="d-flex align-items-center gap-1 bg-light px-2 py-1 rounded border">
+                        <span class="material-symbols-outlined text-warning fill-1" style="font-size: 0.9rem">star</span>
+                        <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">4.8</span>
+                      </div>
+                    </div>
+                    <h3 class="font-heading fs-6 fs-lg-5 fw-bold mt-1 mb-0 mb-lg-1">
+                      <a href="detalhes-experimento.html" class="text-decoration-none" style="color: var(--pl-brown-900)">Baguete Traditionnelle</a>
+                    </h3>
+                    <small class="text-muted d-block mt-1 font-mono mb-lg-3">Farinha T65 Francesa</small>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between font-mono mt-2 mt-lg-0 py-2 border-top text-muted" style="font-size: 0.75rem">
+                      <span>Hidratação: <strong style="color: var(--pl-brown-900)">72%</strong></span>
+                      <span>Tempo: <strong style="color: var(--pl-brown-900)">14h</strong></span>
+                      <span class="d-none d-lg-inline">Clima: <strong style="color: var(--pl-teal-800)">21°C</strong></span>
+                    </div>
+                    <a href="detalhes-experimento.html" class="d-none d-lg-flex btn btn-sm btn-outline-secondary w-100 mt-3 align-items-center justify-content-center gap-1">
+                      <span>Inspecionar</span>
+                      <span class="material-symbols-outlined fs-6">arrow_forward</span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Card 2 -->
+              <div class="col-12 col-lg-4">
+                <article class="pl-card pl-card-hover p-3 p-lg-4 h-100 bg-white border rounded shadow-sm d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Focaccia</span>
+                      <div class="d-flex align-items-center gap-1 bg-light px-2 py-1 rounded border">
+                        <span class="material-symbols-outlined text-warning fill-1" style="font-size: 0.9rem">star</span>
+                        <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">4.7</span>
+                      </div>
+                    </div>
+                    <h3 class="font-heading fs-6 fs-lg-5 fw-bold mt-1 mb-0 mb-lg-1">
+                      <a href="detalhes-experimento.html" class="text-decoration-none" style="color: var(--pl-brown-900)">Focaccia Alta com Alecrim</a>
+                    </h3>
+                    <small class="text-muted d-block mt-1 font-mono mb-lg-3">Farinha Molino Grassi 00</small>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between font-mono mt-2 mt-lg-0 py-2 border-top text-muted" style="font-size: 0.75rem">
+                      <span>Hidratação: <strong style="color: var(--pl-brown-900)">82%</strong></span>
+                      <span>Tempo: <strong style="color: var(--pl-brown-900)">24h</strong></span>
+                      <span class="d-none d-lg-inline">Clima: <strong style="color: var(--pl-teal-800)">24°C</strong></span>
+                    </div>
+                    <a href="detalhes-experimento.html" class="d-none d-lg-flex btn btn-sm btn-outline-secondary w-100 mt-3 align-items-center justify-content-center gap-1">
+                      <span>Inspecionar</span>
+                      <span class="material-symbols-outlined fs-6">arrow_forward</span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Card 3 -->
+              <div class="col-12 col-lg-4">
+                <article class="pl-card pl-card-hover p-3 p-lg-4 h-100 bg-white border rounded shadow-sm d-flex flex-column justify-content-between">
+                  <div>
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Ciabatta</span>
+                      <div class="d-flex align-items-center gap-1 bg-light px-2 py-1 rounded border">
+                        <span class="material-symbols-outlined text-warning fill-1" style="font-size: 0.9rem">star</span>
+                        <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">4.5</span>
+                      </div>
+                    </div>
+                    <h3 class="font-heading fs-6 fs-lg-5 fw-bold mt-1 mb-0 mb-lg-1">
+                      <a href="detalhes-experimento.html" class="text-decoration-none" style="color: var(--pl-brown-900)">Ciabatta Rústica Polvilhada</a>
+                    </h3>
+                    <small class="text-muted d-block mt-1 font-mono mb-lg-3">Blend Orgânico de Moagem Fina</small>
+                  </div>
+                  <div>
+                    <div class="d-flex justify-content-between font-mono mt-2 mt-lg-0 py-2 border-top text-muted" style="font-size: 0.75rem">
+                      <span>Hidratação: <strong style="color: var(--pl-brown-900)">85%</strong></span>
+                      <span>Tempo: <strong style="color: var(--pl-brown-900)">16h</strong></span>
+                      <span class="d-none d-lg-inline">Clima: <strong style="color: var(--pl-teal-800)">23°C</strong></span>
+                    </div>
+                    <a href="detalhes-experimento.html" class="d-none d-lg-flex btn btn-sm btn-outline-secondary w-100 mt-3 align-items-center justify-content-center gap-1">
+                      <span>Inspecionar</span>
+                      <span class="material-symbols-outlined fs-6">arrow_forward</span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <!-- RODAPÉ DESKTOP -->
+        <footer class="d-none d-lg-flex mt-auto px-4 px-lg-5 py-3 border-top bg-white justify-content-between align-items-center" style="font-size: 0.8rem">
+          <span class="text-muted font-mono">Pão Lab &bull; Sistema de Engenharia e Registro de Panificação Artesanal</span>
+          <span class="text-muted">UTFPR &bull; Erick Serpe</span>
+        </footer>
+
+        <!-- BOTTOM NAV MOBILE -->
+        <nav class="d-lg-none fixed-bottom bg-white border-top d-flex justify-content-around p-2 shadow-lg z-3">
+          <a href="painel.html" class="d-flex flex-column align-items-center text-decoration-none p-1" style="color: var(--pl-brown-900);">
+            <span class="material-symbols-outlined fs-5">dashboard</span>
+            <span class="font-heading" style="font-size: 0.7rem; font-weight: 600;">Painel</span>
+          </a>
+          <a href="novo-experimento.html" class="d-flex flex-column align-items-center text-decoration-none p-1 text-muted">
+            <span class="material-symbols-outlined fs-5">add_circle</span>
+            <span class="font-heading" style="font-size: 0.7rem;">Novo</span>
+          </a>
+          <a href="laboratorio.html" class="d-flex flex-column align-items-center text-decoration-none p-1 text-muted">
+            <span class="material-symbols-outlined fs-5">science</span>
+            <span class="font-heading" style="font-size: 0.7rem;">Laboratório</span>
+          </a>
+        </nav>
+        
+      </div>
+    </div>
+
+    <!-- Bootstrap 5.3 Bundle JS Local -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

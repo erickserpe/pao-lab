@@ -17,6 +17,7 @@
     "prettier": "^3.3.0"
   },
   "dependencies": {
+    "bootstrap": "^5.3.8",
     "jquery": "^3.7.1",
     "uuid": "^14.0.2"
   }
