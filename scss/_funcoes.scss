@@ -1,0 +1,10 @@
+// =============================================
+// Funções Sass
+// =============================================
+@use 'sass:math';
+
+// Converte px em rem (1rem = 16px).
+// Ex.: rem(24px) => 1.5rem
+@function rem($px) {
+  @return math.div($px, 16px) * 1rem;
+}

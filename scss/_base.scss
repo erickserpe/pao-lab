@@ -1,0 +1,423 @@
+/**
+ * Pão Lab — Laboratório de Panificação Artesanal
+ * Estilos base (tokens CSS, tipografia, badges, formulários...).
+ * Botões e cards foram extraídos para _botoes.scss e _cards.scss.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
+
+:root {
+  /* Cores Principais do Design System (docs/design-system.md) */
+  --pl-brown-900: #3b2416;
+  --pl-brown-700: #633b22;
+  --pl-brown-500: #8b5e34;
+  --pl-brown-hover: #4e2e1a;
+
+  --pl-wheat-100: #fff8e8;
+  --pl-wheat-200: #f5ebd4;
+  --pl-wheat-300: #ede0c6;
+  --pl-cream: #fffdf8;
+
+  --pl-green-800: #164a3a;
+  --pl-green-600: #28735a;
+  --pl-green-surface: #e8f2ee;
+
+  --pl-teal-800: #155e63;
+  --pl-teal-surface: #e6f4f1;
+  --pl-teal-border: rgba(21, 94, 99, 0.25);
+
+  --pl-amber-700: #8a5a00;
+  --pl-amber-500: #d97706;
+  --pl-amber-surface: #fff3dc;
+
+  --pl-red-700: #a12a2a;
+  --pl-red-surface: #fcebeb;
+  --pl-red-border: rgba(161, 42, 42, 0.25);
+
+  --pl-gray-700: #4b5563;
+  --pl-border: #d8cdbb;
+  --pl-border-light: rgba(59, 36, 22, 0.1);
+
+  /* Tipografia */
+  --pl-font-heading: 'Fraunces', Georgia, serif;
+  --pl-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --pl-font-mono: 'JetBrains Mono', monospace;
+
+  /* Bootstrap Variable overrides mapping */
+  --bs-body-font-family: var(--pl-font-body);
+  --bs-body-bg: var(--pl-wheat-100);
+  --bs-body-color: var(--pl-brown-900);
+  --bs-primary: var(--pl-brown-700);
+  --bs-primary-rgb: 99, 59, 34;
+  --bs-success: var(--pl-green-800);
+  --bs-info: var(--pl-teal-800);
+  --bs-warning: var(--pl-amber-500);
+  --bs-danger: var(--pl-red-700);
+  --bs-border-color: var(--pl-border);
+}
+
+/* Material Symbols */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+.material-symbols-outlined.fill-1 {
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+/* Textura artesanal de papel / grid de laboratório */
+.lab-grid-texture {
+  background-image: radial-gradient(rgba(73, 37, 14, 0.05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+body {
+  font-family: var(--pl-font-body);
+  background-color: var(--pl-wheat-100);
+  color: var(--pl-brown-900);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografia */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--pl-font-heading);
+  color: var(--pl-brown-900);
+  letter-spacing: -0.015em;
+}
+
+.font-mono {
+  font-family: var(--pl-font-mono) !important;
+  letter-spacing: -0.02em;
+}
+
+.pl-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(59, 36, 22, 0.09);
+}
+
+/* Módulo Climático (Estilo vintage laboratório / instrumento) */
+.pl-climate-module {
+  background-color: var(--pl-teal-surface);
+  border: 1px solid var(--pl-teal-border);
+  border-radius: 0.875rem;
+  color: var(--pl-teal-800);
+  box-shadow: inset 0 1px 2px rgba(21, 94, 99, 0.06);
+}
+
+.pl-climate-module .metric-val {
+  font-family: var(--pl-font-mono);
+  font-weight: 700;
+  color: var(--pl-teal-800);
+}
+
+/* Botões Customizados */
+
+.btn-pl-secondary {
+  background-color: transparent;
+  border: 1.5px solid var(--pl-brown-700);
+  color: var(--pl-brown-700);
+  font-weight: 600;
+  border-radius: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  transition: all 150ms ease;
+}
+
+.btn-pl-secondary:hover,
+.btn-pl-secondary:focus {
+  background-color: var(--pl-wheat-200);
+  color: var(--pl-brown-900);
+  border-color: var(--pl-brown-900);
+}
+
+.btn-pl-danger-outline {
+  background-color: var(--pl-red-surface);
+  border: 1px solid var(--pl-red-border);
+  color: var(--pl-red-700);
+  font-weight: 600;
+  border-radius: 0.625rem;
+  padding: 0.5rem 1rem;
+}
+
+.btn-pl-danger-outline:hover {
+  background-color: #f7d7d7;
+  color: #841f1f;
+}
+
+/* Badges e Chips */
+.pl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.pl-badge-category {
+  background-color: var(--pl-wheat-200);
+  color: var(--pl-brown-900);
+  border: 1px solid var(--pl-border);
+}
+
+.pl-badge-success {
+  background-color: var(--pl-green-surface);
+  color: var(--pl-green-800);
+  border: 1px solid rgba(22, 74, 58, 0.2);
+}
+
+.pl-badge-amber {
+  background-color: var(--pl-amber-surface);
+  color: var(--pl-amber-700);
+  border: 1px solid rgba(138, 90, 0, 0.25);
+}
+
+.pl-badge-teal {
+  background-color: var(--pl-teal-surface);
+  color: var(--pl-teal-800);
+  border: 1px solid var(--pl-teal-border);
+}
+
+/* Estrelas de Avaliação */
+.pl-star {
+  color: var(--pl-amber-500);
+  font-size: 1.1rem;
+  user-select: none;
+}
+
+.pl-star.inactive {
+  color: #d1c7b7;
+}
+
+/* Form Controls */
+.form-control,
+.form-select {
+  background-color: var(--pl-cream);
+  border: 1.5px solid var(--pl-border);
+  color: var(--pl-brown-900);
+  border-radius: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #ffffff;
+  border-color: var(--pl-brown-700);
+  box-shadow: 0 0 0 0.2rem rgba(99, 59, 34, 0.15);
+  color: var(--pl-brown-900);
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--pl-brown-900);
+  margin-bottom: 0.35rem;
+}
+
+/* Shell de visualização Mobile */
+.mobile-shell-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1.5rem 0.75rem;
+  background-color: #ede5d5;
+}
+
+.mobile-device-container {
+  width: 100%;
+  max-width: 420px;
+  min-height: 844px;
+  background-color: var(--pl-wheat-100);
+  border: 1px solid rgba(59, 36, 22, 0.15);
+  border-radius: 1.5rem;
+  box-shadow: 0 16px 36px rgba(59, 36, 22, 0.15);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Barra Superior Mobile */
+.mobile-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(255, 248, 232, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--pl-border-light);
+  padding: 0.75rem 1rem;
+}
+
+/* Barra Inferior Mobile */
+.mobile-bottom-nav {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background-color: rgba(255, 248, 232, 0.95);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--pl-border);
+  display: flex;
+  justify-content: space-around;
+  padding: 0.5rem 0.25rem;
+  box-shadow: 0 -4px 12px rgba(59, 36, 22, 0.04);
+}
+
+.mobile-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: rgba(59, 36, 22, 0.55);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem;
+  transition: all 120ms ease;
+}
+
+.mobile-nav-item:hover,
+.mobile-nav-item.active {
+  color: var(--pl-brown-700);
+}
+
+.mobile-nav-item.active .material-symbols-outlined {
+  color: var(--pl-brown-700);
+  font-variation-settings:
+    'FILL' 1,
+    'wght' 500,
+    'GRAD' 0,
+    'opsz' 24;
+}
+
+/* Desktop Sidebar & Layout */
+.desktop-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.desktop-sidebar {
+  width: 260px;
+  background-color: var(--pl-wheat-200);
+  border-right: 1px solid var(--pl-border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.desktop-main-content {
+  margin-left: 260px;
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--pl-wheat-100);
+}
+
+.desktop-topbar {
+  background-color: rgba(255, 248, 232, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--pl-border);
+  padding: 0.85rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 90;
+}
+
+.desktop-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--pl-brown-900);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 140ms ease;
+}
+
+.desktop-nav-link:hover {
+  background-color: rgba(99, 59, 34, 0.08);
+  color: var(--pl-brown-900);
+}
+
+.desktop-nav-link.active {
+  background-color: var(--pl-brown-700);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.desktop-nav-link.active .material-symbols-outlined {
+  color: #ffffff;
+}
+
+/* Modais do Pão Lab */
+.modal-content.pl-modal {
+  background-color: var(--pl-wheat-100);
+  border: 1px solid var(--pl-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 40px rgba(59, 36, 22, 0.2);
+}
+
+/* Toasts do Pão Lab */
+.toast.pl-toast {
+  background-color: var(--pl-green-800);
+  color: var(--pl-wheat-100);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 24px rgba(22, 74, 58, 0.25);
+}
+
+/* Switch estilizado */
+.form-check-input:checked {
+  background-color: var(--pl-brown-700);
+  border-color: var(--pl-brown-700);
+}
+
+/* Slider customizado */
+.form-range::-webkit-slider-thumb {
+  background-color: var(--pl-brown-700);
+}
+.form-range::-moz-range-thumb {
+  background-color: var(--pl-brown-700);
+}

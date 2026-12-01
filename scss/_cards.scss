@@ -1,0 +1,17 @@
+// =============================================
+// Cards do Pão Lab (usam o mixin cartao)
+// =============================================
+@use 'variaveis' as *;
+@use 'funcoes' as *;
+@use 'mixins' as *;
+
+.pl-card {
+  @include cartao($raio-card, 0 rem(2px) rem(8px) rgba($marrom-900, 0.05));
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pl-card-elevated {
+  @include cartao($raio-card-destaque, 0 rem(8px) rem(24px) rem(-4px) rgba($marrom-900, 0.08));
+}

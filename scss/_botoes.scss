@@ -1,0 +1,13 @@
+// =============================================
+// Botões do Pão Lab (usam o mixin botao-solido)
+// =============================================
+@use 'variaveis' as *;
+@use 'mixins' as *;
+
+.btn-pl-primary {
+  @include botao-solido($marrom-700, $marrom-hover);
+}
+
+.btn-pl-danger {
+  @include botao-solido($vermelho-700, $vermelho-hover);
+}

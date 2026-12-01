@@ -1,48 +1,40 @@
+@charset "UTF-8";
 /**
  * Pão Lab — Laboratório de Panificação Artesanal
- * Custom Styles & Design System Tokens integrado ao Bootstrap 5.3
+ * Estilos base (tokens CSS, tipografia, badges, formulários...).
+ * Botões e cards foram extraídos para _botoes.scss e _cards.scss.
  */
-
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
-
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
 :root {
   /* Cores Principais do Design System (docs/design-system.md) */
   --pl-brown-900: #3b2416;
   --pl-brown-700: #633b22;
   --pl-brown-500: #8b5e34;
   --pl-brown-hover: #4e2e1a;
-
   --pl-wheat-100: #fff8e8;
   --pl-wheat-200: #f5ebd4;
   --pl-wheat-300: #ede0c6;
   --pl-cream: #fffdf8;
-
   --pl-green-800: #164a3a;
   --pl-green-600: #28735a;
   --pl-green-surface: #e8f2ee;
-
   --pl-teal-800: #155e63;
   --pl-teal-surface: #e6f4f1;
   --pl-teal-border: rgba(21, 94, 99, 0.25);
-
   --pl-amber-700: #8a5a00;
   --pl-amber-500: #d97706;
   --pl-amber-surface: #fff3dc;
-
   --pl-red-700: #a12a2a;
   --pl-red-surface: #fcebeb;
   --pl-red-border: rgba(161, 42, 42, 0.25);
-
   --pl-gray-700: #4b5563;
   --pl-border: #d8cdbb;
   --pl-border-light: rgba(59, 36, 22, 0.1);
-
   /* Tipografia */
   --pl-font-heading: 'Fraunces', Georgia, serif;
   --pl-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --pl-font-mono: 'JetBrains Mono', monospace;
-
   /* Bootstrap Variable overrides mapping */
   --bs-body-font-family: var(--pl-font-body);
   --bs-body-bg: var(--pl-wheat-100);
@@ -58,7 +50,7 @@
 
 /* Material Symbols */
 .material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
+  font-family: "Material Symbols Outlined";
   font-weight: normal;
   font-style: normal;
   font-size: 20px;
@@ -69,22 +61,14 @@
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
-  font-feature-settings: 'liga';
+  font-feature-settings: "liga";
   -webkit-font-smoothing: antialiased;
   vertical-align: middle;
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 .material-symbols-outlined.fill-1 {
-  font-variation-settings:
-    'FILL' 1,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 /* Textura artesanal de papel / grid de laboratório */
@@ -119,27 +103,9 @@ h6,
   letter-spacing: -0.02em;
 }
 
-/* Cards do Pão Lab */
-.pl-card {
-  background-color: var(--pl-cream);
-  border: 1px solid var(--pl-border);
-  border-radius: 1rem;
-  box-shadow: 0 2px 8px rgba(59, 36, 22, 0.05);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
-}
-
 .pl-card-hover:hover {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(59, 36, 22, 0.09);
-}
-
-.pl-card-elevated {
-  background-color: var(--pl-cream);
-  border: 1px solid var(--pl-border);
-  border-radius: 1.25rem;
-  box-shadow: 0 8px 24px -4px rgba(59, 36, 22, 0.08);
 }
 
 /* Módulo Climático (Estilo vintage laboratório / instrumento) */
@@ -158,24 +124,6 @@ h6,
 }
 
 /* Botões Customizados */
-.btn-pl-primary {
-  background-color: var(--pl-brown-700);
-  border-color: var(--pl-brown-700);
-  color: #ffffff;
-  font-weight: 600;
-  border-radius: 0.625rem;
-  padding: 0.625rem 1.25rem;
-  transition: all 150ms ease;
-}
-
-.btn-pl-primary:hover,
-.btn-pl-primary:focus {
-  background-color: var(--pl-brown-hover);
-  border-color: var(--pl-brown-hover);
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(99, 59, 34, 0.2);
-}
-
 .btn-pl-secondary {
   background-color: transparent;
   border: 1.5px solid var(--pl-brown-700);
@@ -191,22 +139,6 @@ h6,
   background-color: var(--pl-wheat-200);
   color: var(--pl-brown-900);
   border-color: var(--pl-brown-900);
-}
-
-.btn-pl-danger {
-  background-color: var(--pl-red-700);
-  border-color: var(--pl-red-700);
-  color: #ffffff;
-  font-weight: 600;
-  border-radius: 0.625rem;
-  padding: 0.625rem 1.25rem;
-  transition: all 150ms ease;
-}
-
-.btn-pl-danger:hover {
-  background-color: #841f1f;
-  border-color: #841f1f;
-  color: #ffffff;
 }
 
 .btn-pl-danger-outline {
@@ -368,11 +300,7 @@ h6,
 
 .mobile-nav-item.active .material-symbols-outlined {
   color: var(--pl-brown-700);
-  font-variation-settings:
-    'FILL' 1,
-    'wght' 500,
-    'GRAD' 0,
-    'opsz' 24;
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
 }
 
 /* Desktop Sidebar & Layout */
@@ -468,6 +396,54 @@ h6,
 .form-range::-webkit-slider-thumb {
   background-color: var(--pl-brown-700);
 }
+
 .form-range::-moz-range-thumb {
   background-color: var(--pl-brown-700);
+}
+
+.btn-pl-primary {
+  background-color: #633b22;
+  border-color: #633b22;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  transition: all 150ms ease;
+}
+.btn-pl-primary:hover, .btn-pl-primary:focus {
+  background-color: #4e2e1a;
+  border-color: #4e2e1a;
+  color: #ffffff;
+  box-shadow: 0 0.25rem 0.75rem rgba(99, 59, 34, 0.2);
+}
+
+.btn-pl-danger {
+  background-color: #a12a2a;
+  border-color: #a12a2a;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  transition: all 150ms ease;
+}
+.btn-pl-danger:hover, .btn-pl-danger:focus {
+  background-color: #841f1f;
+  border-color: #841f1f;
+  color: #ffffff;
+  box-shadow: 0 0.25rem 0.75rem rgba(161, 42, 42, 0.2);
+}
+
+.pl-card {
+  background-color: #fffdf8;
+  border: 1px solid #d8cdbb;
+  border-radius: 1rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(59, 36, 22, 0.05);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.pl-card-elevated {
+  background-color: #fffdf8;
+  border: 1px solid #d8cdbb;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.5rem 1.5rem -0.25rem rgba(59, 36, 22, 0.08);
 }

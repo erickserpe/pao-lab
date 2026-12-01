@@ -1,0 +1,32 @@
+// =============================================
+// Mixins Sass — blocos de estilo reaproveitáveis
+// =============================================
+@use 'variaveis' as *;
+@use 'funcoes' as *;
+
+// Botão sólido: mesma estrutura, muda só a cor.
+@mixin botao-solido($cor, $cor-hover) {
+  background-color: $cor;
+  border-color: $cor;
+  color: $branco;
+  font-weight: 600;
+  border-radius: rem($raio-botao);
+  padding: rem(10px) rem(20px);
+  transition: all 150ms ease;
+
+  &:hover,
+  &:focus {
+    background-color: $cor-hover;
+    border-color: $cor-hover;
+    color: $branco;
+    box-shadow: 0 rem(4px) rem(12px) rgba($cor, 0.2);
+  }
+}
+
+// Card: fundo creme + borda; muda o arredondamento e a sombra.
+@mixin cartao($raio, $sombra) {
+  background-color: $creme;
+  border: 1px solid $borda;
+  border-radius: rem($raio);
+  box-shadow: $sombra;
+}
