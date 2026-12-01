@@ -480,3 +480,7 @@ h6,
 .pl-parametro-clima strong {
   color: #155e63;
 }
+
+.pl-titulo-secao {
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+}

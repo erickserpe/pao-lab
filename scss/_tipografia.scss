@@ -1,0 +1,11 @@
+// =============================================
+// Tipografia fluida dos títulos de seção
+// =============================================
+
+// clamp(MÍNIMO, IDEAL, MÁXIMO)
+// - mínimo 1rem (16px): tamanho no celular
+// - ideal 0.8rem + 1vw: cresce junto com a largura da tela
+// - máximo 1.5rem (24px): para de crescer em telas grandes
+.pl-titulo-secao {
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
+}
