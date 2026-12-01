@@ -241,6 +241,21 @@
             <span>Registrar Nova Fornada</span>
           </a>
 
+          <!-- Banner de destaque: imagem WebP adaptativa (srcset) + object-fit -->
+          <section class="pl-hero mt-2" aria-label="Destaque">
+            <picture>
+              <source
+                type="image/webp"
+                srcset="assets/img/pao-hero-480.webp 480w, assets/img/pao-hero-960.webp 960w, assets/img/pao-hero-1600.webp 1600w"
+                sizes="(min-width: 992px) 75vw, 100vw" />
+              <img src="assets/img/pao-hero-960.jpg" alt="Pão de fermentação natural sobre a bancada enfarinhada" />
+            </picture>
+            <div class="pl-hero-texto">
+              <h2 class="font-heading pl-titulo-secao fw-bold">Cada fornada é um experimento</h2>
+              <p class="font-mono m-0">Registre, compare e aprenda com o clima da sua bancada.</p>
+            </div>
+          </section>
+
           <!-- Favorito Recente -->
           <section aria-labelledby="fav-heading" class="mt-2 mt-lg-4">
             <div class="d-flex justify-content-between align-items-center mb-2 mb-lg-3">

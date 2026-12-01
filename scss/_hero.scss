@@ -1,0 +1,47 @@
+// =============================================
+// Banner de destaque do Painel (imagem responsiva)
+// =============================================
+@use 'variaveis' as *;
+@use 'funcoes' as *;
+@use 'mixins' as *;
+
+// O container define o tamanho; a imagem só preenche.
+.pl-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12 / 5; // celular: proporção mais alta
+  border-radius: rem($raio-card);
+  overflow: hidden;
+
+  @include a-partir-de($tela-lg) {
+    aspect-ratio: 16 / 5; // desktop: faixa mais larga e baixa
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; // preenche sem distorcer (corta as sobras)
+    object-position: right center; // mantém o pão visível ao cortar
+  }
+}
+
+// Texto por cima da foto, com degradê para dar contraste
+.pl-hero-texto {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 70%;
+  padding: rem(16px) rem(20px);
+  color: $creme;
+  background: linear-gradient(90deg, rgba($marrom-900, 0.85), rgba($marrom-900, 0));
+
+  h2 {
+    color: $creme;
+    margin-bottom: rem(4px);
+  }
+
+  p {
+    font-size: 0.8rem;
+  }
+}

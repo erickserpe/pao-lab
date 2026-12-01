@@ -484,3 +484,40 @@ h6,
 .pl-titulo-secao {
   font-size: clamp(1rem, 0.8rem + 1vw, 1.5rem);
 }
+
+.pl-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12/5;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+@media (min-width: 992px) {
+  .pl-hero {
+    aspect-ratio: 16/5;
+  }
+}
+.pl-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.pl-hero-texto {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  max-width: 70%;
+  padding: 1rem 1.25rem;
+  color: #fffdf8;
+  background: linear-gradient(90deg, rgba(59, 36, 22, 0.85), rgba(59, 36, 22, 0));
+}
+.pl-hero-texto h2 {
+  color: #fffdf8;
+  margin-bottom: 0.25rem;
+}
+.pl-hero-texto p {
+  font-size: 0.8rem;
+}
