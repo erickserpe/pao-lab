@@ -23,7 +23,6 @@ A aplicação integra a **Open-Meteo API** para consultar automaticamente a temp
 ## 🎨 Prototipação & Design System
 
 - **🧪 Protótipo navegável no Stitch (8 telas, mobile + desktop):** [Acessar Protótipo](https://stitch.withgoogle.com/projects/1469762731380819316)
-- **🎨 Refinamento no Figma:** _[link a ser adicionado após o refinamento do UI Kit]_
 - **📐 Design System:** [Documentação do Design System](docs/design-system.md)
 - **📐 Arquitetura de Software:** [Documentação de Arquitetura](docs/architecture.md)
 
@@ -32,12 +31,11 @@ A aplicação integra a **Open-Meteo API** para consultar automaticamente a temp
 ## 🛠️ Framework CSS & Dependências
 
 - **Framework CSS:** [Bootstrap 5.3.8](https://getbootstrap.com/)
+- **Pré-processador CSS:** [Sass](https://sass-lang.com/) (`scss/` → compilado em `css/custom.css`)
 - **Bibliotecas & Dependências JavaScript:**
-  - [Bootstrap 5 Bundle JS](https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js) (Navbar, Cards, Modais, Tooltips)
-  - [jQuery 3.7.1](https://jquery.com/) (Manipulação do DOM e animações)
-  - [jQuery Mask Plugin 1.14.16](https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js) (Máscaras de inputs no formulário)
-  - [Open-Meteo API](https://open-meteo.com/) (Fetch API meteorológica pública)
-  - [JSON Server 0.17.4](https://github.com/typicode/json-server) (Backend RESTful fake local)
+  - [Bootstrap 5.3.8 Bundle JS](https://getbootstrap.com/docs/5.3/getting-started/javascript/) (Modal, Offcanvas; inclui o Popper)
+  - jQuery 3.7.1 e jQuery Mask Plugin: previstos para a Entrega 3
+  - [Open-Meteo API](https://open-meteo.com/) e [JSON Server](https://github.com/typicode/json-server): previstos para a Entrega 3
 
 📄 Versões exatas, critérios de avaliação e justificativa técnica completa em **[`docs/spec.md`](docs/spec.md)**.
 
@@ -53,15 +51,50 @@ Não exige API key (sem cadastro/autenticação, o que elimina um ponto de fric�
 
 ## 🌐 Link para o Site em Produção
 
-- **URL do Deploy (GitHub Pages):** [https://erickserpe.github.io/pao-lab/](https://erickserpe.github.io/pao-lab/)
+- **URL do Deploy (GitHub Pages):** a partir da Entrega 3
 
 ---
 
 ## ✅ Checklist de Funcionalidades
 
-O acompanhamento detalhado do status dos Indicadores de Desempenho (IDs) e Resultados de Aprendizagem (RAs) da matriz da UTFPR está documentado no arquivo exclusivo:
+**RA1 - Utilizar Frameworks CSS para estilização de elementos HTML e criação de layouts responsivos.**
 
-📄 **[Acessar Checklist de Funcionalidades e IDs (RAs)](docs/checklist.md)**
+- [x] ID 01 - Prototipa interfaces adaptáveis para no mínimo os tamanhos de tela mobile e desktop, usando ferramentas de design tradicionais (Figma, Quant UX ou Sketch) ou IA (Stitch).
+- [x] ID 02 - Implementa layout responsivo com Framework CSS (Bootstrap, Materialize) usando Flexbox ou Grid do próprio framework.
+- [x] ID 03 - Implementa layout responsivo com CSS puro, usando Flexbox ou Grid Layout.
+- [x] ID 04 - Utiliza componentes prontos de um Framework CSS (ex.: card, button) e componentes JavaScript do framework (ex.: modal, carousel).
+- [x] ID 05 - Cria layout fluido usando unidades relativas (vw, vh, %, em, rem) no lugar de unidades fixas (px).
+- [x] ID 06 - Aplica um Design System consistente (cores, tipografia, padrões de componentes) em toda a aplicação.
+- [x] ID 07 - Utiliza Sass (SCSS) com ou sem framework, aplicando variáveis, mixins e funções para modularizar o código.
+- [x] ID 08 - Aplica tipografia responsiva (media queries mobile first) ou tipografia fluida (função clamp() + unidades relativas).
+- [x] ID 09 – Aplica técnicas de responsividade de imagens usando CSS (object-fit, containers com unidades relativas).
+- [x] ID 10 – Otimiza imagens usando formatos modernos (WebP) e carregamento adaptativo (srcset, picture, ou parâmetros do Cloudinary).
+
+**RA2 - Realizar tratamento de formulários e aplicar validações customizadas no lado cliente.**
+
+- [ ] ID 11 - Implementa validação HTML nativa (campos obrigatórios, tipos, limites de caracteres) com mensagens de erro/sucesso no lado cliente.
+- [ ] ID 12 - Aplica expressões regulares (REGEX) para validações customizadas (e-mail, telefone, datas, etc.)
+- [ ] ID 13 - Utiliza elementos de seleção em formulários (checkbox, radio, select) para coleta de dados.
+- [ ] ID 14 - Implementa leitura e escrita no Web Storage (localStorage/sessionStorage) para persistir dados localmente.
+
+**RA3 - Aplicar ferramentas para otimização do processo de desenvolvimento web.**
+
+- [x] ID 15 - Configura ambiente com Node.js e NPM para gerenciamento de pacotes e dependências.
+- [x] ID 16 - Utiliza boas práticas de versionamento no Git/GitHub (branch main ou branches específicos, uso de .gitignore).
+- [ ] ID 17 - Mantém um README.md padronizado, conforme template da disciplina, com checklist preenchido.
+- [ ] ID 18 - Organiza arquivos do projeto de forma modular, seguindo padrão de exemplo fornecido.
+- [ ] ID 19 - Configura linters e formatadores (ESLint, Prettier) para manter qualidade e padronização do código.
+
+**RA4 - Aplicar bibliotecas de funções e componentes em JavaScript para aprimorar a interatividade de páginas web.**
+
+- [ ] ID 20 - Utiliza jQuery para manipulação do DOM e interatividade (eventos, animações, manipulação de elementos)
+- [ ] ID 21 - Integra e configura um plugin jQuery relevante (ex.: jQuery Mask Plugin) ou outra biblioteca de funções.
+
+**RA5 - Efetuar requisições assíncronas para uma API fake e APIs públicas, permitindo a obtenção e manipulação de dados dinamicamente.**
+
+- [ ] ID 22 - Realiza requisições assíncronas para uma API fake (ex.: JSON Server) para persistir dados de um formulário.
+- [ ] ID 23 - Realiza requisições assíncronas para uma API fake para exibir dados na página.
+- [ ] ID 24 - Realiza requisições assíncronas para APIs públicas reais (OpenWeather, ViaCEP etc.), exibindo os dados e tratando erros.
 
 ---
 
@@ -100,29 +133,22 @@ O acompanhamento detalhado do status dos Indicadores de Desempenho (IDs) e Resul
    npm install
    ```
 
-3. **Subir a API fake (JSON Server):**
+3. **Abrir a aplicação:**
+   Abra o arquivo `index.html` com a extensão **Live Server** do VS Code.
+
+4. **(Opcional) Recompilar o Sass** depois de editar algum arquivo em `scss/`:
 
    ```bash
-   npm run server
+   npm run sass
    ```
-
-   O servidor ficará disponível em `http://localhost:3000`.
-
-4. **Abrir a aplicação:**
-   Abra o arquivo `index.html` com a extensão **Live Server** (VS Code) ou qualquer servidor estático local, mantendo o JSON Server rodando em paralelo.
 
 ---
 
 ## 🖼️ Telas da Aplicação
 
-O protótipo cobre 8 telas (fluxo completo + estados de negócio). Screenshots
-serão adicionados aqui conforme o desenvolvimento em HTML/CSS avançar:
-
-1. **Painel** — visão geral com clima atual, métricas e experimentos recentes
-2. **Novo Experimento** — formulário de cadastro/edição
-3. **Laboratório** — histórico completo com busca, filtro e ordenação
-4. **Detalhes do Experimento** — ficha de leitura do registro
-5. **Confirmar Exclusão** — modal de confirmação
-6. **Aviso: Clima Indisponível** — estado de erro não-bloqueante da API pública
-7. **Sucesso ao Salvar** — feedback de confirmação
-8. **Laboratório Vazio** — estado vazio
+| Tela | Desktop | Mobile |
+| --- | --- | --- |
+| Painel | ![Painel desktop](docs/screenshots/painel-desktop.png) | ![Painel mobile](docs/screenshots/painel-mobile.png) |
+| Laboratório | ![Laboratório desktop](docs/screenshots/laboratorio-desktop.png) | ![Laboratório mobile](docs/screenshots/laboratorio-mobile.png) |
+| Novo Experimento | ![Novo experimento desktop](docs/screenshots/novo-experimento-desktop.png) | ![Novo experimento mobile](docs/screenshots/novo-experimento-mobile.png) |
+| Detalhes do Experimento | ![Detalhes desktop](docs/screenshots/detalhes-experimento-desktop.png) | ![Detalhes mobile](docs/screenshots/detalhes-experimento-mobile.png) |
