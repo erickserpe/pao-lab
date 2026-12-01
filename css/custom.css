@@ -447,3 +447,36 @@ h6,
   border-radius: 1.25rem;
   box-shadow: 0 0.5rem 1.5rem -0.25rem rgba(59, 36, 22, 0.08);
 }
+
+.pl-parametros {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+@media (min-width: 992px) {
+  .pl-parametros {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+}
+
+.pl-parametro {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0.75rem;
+  background-color: #f8f9fa;
+  border: 1px solid #d8cdbb;
+  border-radius: 0.5rem;
+}
+.pl-parametro span {
+  font-size: 0.7rem;
+  color: #6c757d;
+}
+.pl-parametro strong {
+  font-size: 1.1rem;
+  color: #633b22;
+}
+
+.pl-parametro-clima strong {
+  color: #155e63;
+}

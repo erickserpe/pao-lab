@@ -30,3 +30,11 @@
   border-radius: rem($raio);
   box-shadow: $sombra;
 }
+
+// Media query mobile first: os estilos de dentro valem
+// a partir da largura informada (min-width) para cima.
+@mixin a-partir-de($largura) {
+  @media (min-width: $largura) {
+    @content;
+  }
+}

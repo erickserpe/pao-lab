@@ -1,0 +1,41 @@
+// =============================================
+// Grade de parâmetros do card (CSS Grid próprio)
+// Celular: 2 colunas | Desktop (>= 992px): 3 colunas
+// =============================================
+@use 'variaveis' as *;
+@use 'funcoes' as *;
+@use 'mixins' as *;
+
+.pl-parametros {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: rem(8px);
+
+  @include a-partir-de($tela-lg) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: rem(16px);
+  }
+}
+
+.pl-parametro {
+  display: flex;
+  flex-direction: column;
+  padding: rem(8px) rem(12px);
+  background-color: $fundo-claro;
+  border: 1px solid $borda;
+  border-radius: rem(8px);
+
+  span {
+    font-size: 0.7rem;
+    color: $cinza-texto;
+  }
+
+  strong {
+    font-size: 1.1rem;
+    color: $marrom-700;
+  }
+}
+
+.pl-parametro-clima strong {
+  color: $teal-800;
+}
