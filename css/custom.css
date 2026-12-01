@@ -1,48 +1,43 @@
+@charset "UTF-8";
+/**
+ * Pão Lab — arquivo principal Sass.
+ * Compilado para css/custom.css com `npm run sass`.
+ */
 /**
  * Pão Lab — Laboratório de Panificação Artesanal
  * Custom Styles & Design System Tokens integrado ao Bootstrap 5.3
  */
-
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap');
-
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
 :root {
   /* Cores Principais do Design System (docs/design-system.md) */
   --pl-brown-900: #3b2416;
   --pl-brown-700: #633b22;
   --pl-brown-500: #8b5e34;
   --pl-brown-hover: #4e2e1a;
-
   --pl-wheat-100: #fff8e8;
   --pl-wheat-200: #f5ebd4;
   --pl-wheat-300: #ede0c6;
   --pl-cream: #fffdf8;
-
   --pl-green-800: #164a3a;
   --pl-green-600: #28735a;
   --pl-green-surface: #e8f2ee;
-
   --pl-teal-800: #155e63;
   --pl-teal-surface: #e6f4f1;
   --pl-teal-border: rgba(21, 94, 99, 0.25);
-
   --pl-amber-700: #8a5a00;
   --pl-amber-500: #d97706;
   --pl-amber-surface: #fff3dc;
-
   --pl-red-700: #a12a2a;
   --pl-red-surface: #fcebeb;
   --pl-red-border: rgba(161, 42, 42, 0.25);
-
   --pl-gray-700: #4b5563;
   --pl-border: #d8cdbb;
   --pl-border-light: rgba(59, 36, 22, 0.1);
-
   /* Tipografia */
   --pl-font-heading: 'Fraunces', Georgia, serif;
   --pl-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --pl-font-mono: 'JetBrains Mono', monospace;
-
   /* Bootstrap Variable overrides mapping */
   --bs-body-font-family: var(--pl-font-body);
   --bs-body-bg: var(--pl-wheat-100);
@@ -58,7 +53,7 @@
 
 /* Material Symbols */
 .material-symbols-outlined {
-  font-family: 'Material Symbols Outlined';
+  font-family: "Material Symbols Outlined";
   font-weight: normal;
   font-style: normal;
   font-size: 20px;
@@ -69,22 +64,14 @@
   white-space: nowrap;
   word-wrap: normal;
   direction: ltr;
-  font-feature-settings: 'liga';
+  font-feature-settings: "liga";
   -webkit-font-smoothing: antialiased;
   vertical-align: middle;
-  font-variation-settings:
-    'FILL' 0,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 .material-symbols-outlined.fill-1 {
-  font-variation-settings:
-    'FILL' 1,
-    'wght' 400,
-    'GRAD' 0,
-    'opsz' 24;
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
 /* Textura artesanal de papel / grid de laboratório */
@@ -125,9 +112,7 @@ h6,
   border: 1px solid var(--pl-border);
   border-radius: 1rem;
   box-shadow: 0 2px 8px rgba(59, 36, 22, 0.05);
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
+  transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
 .pl-card-hover:hover {
@@ -368,11 +353,7 @@ h6,
 
 .mobile-nav-item.active .material-symbols-outlined {
   color: var(--pl-brown-700);
-  font-variation-settings:
-    'FILL' 1,
-    'wght' 500,
-    'GRAD' 0,
-    'opsz' 24;
+  font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
 }
 
 /* Desktop Sidebar & Layout */
@@ -468,6 +449,126 @@ h6,
 .form-range::-webkit-slider-thumb {
   background-color: var(--pl-brown-700);
 }
+
 .form-range::-moz-range-thumb {
   background-color: var(--pl-brown-700);
+}
+
+/* ---------- Variáveis ---------- */
+/* ---------- Funções ---------- */
+/* ---------- Mixins ---------- */
+/* ---------- Tipografia fluida (clamp + rem) ---------- */
+.pl-titulo-pagina {
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+  color: #3b2416;
+  line-height: 1.15;
+}
+
+body {
+  font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+}
+
+/* ---------- Hero com imagem responsiva ---------- */
+.pl-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12/5;
+  max-height: 45vh;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.pl-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+  display: block;
+}
+.pl-hero .pl-hero-texto {
+  position: absolute;
+  inset: auto auto 0 0;
+  padding: 1rem 1.25rem;
+  max-width: 65%;
+  color: #fff8e8;
+  background: linear-gradient(90deg, rgba(59, 36, 22, 0.85), rgba(59, 36, 22, 0));
+  border-radius: 0 1rem 0 0;
+}
+.pl-hero .pl-hero-texto h2 {
+  color: #fff8e8;
+  font-size: clamp(1.1rem, 0.8rem + 1.6vw, 2rem);
+}
+.pl-hero .pl-hero-texto p {
+  font-size: clamp(0.7rem, 0.65rem + 0.3vw, 0.9rem);
+  opacity: 0.9;
+}
+@media (min-width: 992px) {
+  .pl-hero {
+    aspect-ratio: 16/5;
+  }
+  .pl-hero .pl-hero-texto {
+    padding: 2rem;
+  }
+}
+
+/* ---------- Grade de métricas do card (CSS Grid puro) ---------- */
+.pl-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.625rem, 1fr));
+  gap: 0.5rem;
+}
+
+.pl-metrica {
+  background: #f8f5ef;
+  border: 1px solid var(--pl-border);
+  border-radius: 1rem;
+  padding: 0.5em 0.75em;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.6rem;
+}
+.pl-metrica span {
+  font-size: 0.7em;
+  color: var(--pl-gray-700);
+}
+.pl-metrica strong {
+  font-size: 0.95em;
+  color: #3b2416;
+}
+
+.pl-metrica-clima strong {
+  color: #155e63;
+}
+
+/* ---------- Ajustes dos cards dinâmicos ---------- */
+.card.pl-card {
+  background: #fff;
+  border: 1px solid var(--pl-border);
+  border-radius: 1rem;
+}
+
+.btn-favorito .material-symbols-outlined {
+  transition: transform 0.15s ease;
+}
+
+.btn-favorito:hover .material-symbols-outlined {
+  transform: scale(1.2);
+}
+
+#btnFavoritos.active {
+  background: var(--pl-red-surface);
+  border-color: var(--pl-red-700);
+}
+
+.fill-1 {
+  font-variation-settings: "FILL" 1;
+}
+
+/* Espaço para a navegação inferior fixa no mobile */
+main {
+  padding-bottom: 5rem !important;
+}
+@media (min-width: 992px) {
+  main {
+    padding-bottom: 2rem !important;
+  }
 }

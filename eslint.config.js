@@ -8,6 +8,11 @@ export default [
         window: 'readonly',
         document: 'readonly',
         localStorage: 'readonly',
+        sessionStorage: 'readonly',
+        AbortController: 'readonly',
+        URLSearchParams: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
         fetch: 'readonly',
         console: 'readonly',
         $: 'readonly', // jQuery
@@ -18,6 +23,7 @@ export default [
       'no-console': 'off',
       eqeqeq: 'warn',
       'prefer-const': 'warn',
+      'no-undef': 'error',
     },
   },
 ];

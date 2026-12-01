@@ -1,0 +1,151 @@
+/**
+ * Pão Lab — arquivo principal Sass.
+ * Compilado para css/custom.css com `npm run sass`.
+ */
+@use 'sass:math';
+@use 'base';
+
+/* ---------- Variáveis ---------- */
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$cor-marrom: #633b22;
+$cor-marrom-escuro: #3b2416;
+$cor-teal: #155e63;
+$cor-trigo: #fff8e8;
+$raio-padrao: 1rem;
+
+/* ---------- Funções ---------- */
+// Converte px para rem (base 16px)
+@function rem($px) {
+  @return math.div($px, 16px) * 1rem;
+}
+
+/* ---------- Mixins ---------- */
+@mixin a-partir-de($largura) {
+  @media (min-width: $largura) {
+    @content;
+  }
+}
+
+@mixin cartao($fundo: #fff) {
+  background: $fundo;
+  border: 1px solid var(--pl-border);
+  border-radius: $raio-padrao;
+}
+
+/* ---------- Tipografia fluida (clamp + rem) ---------- */
+.pl-titulo-pagina {
+  font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+  color: $cor-marrom-escuro;
+  line-height: 1.15;
+}
+
+body {
+  font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1rem);
+}
+
+/* ---------- Hero com imagem responsiva ---------- */
+.pl-hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  max-height: 45vh;
+  border-radius: $raio-padrao;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right;
+    display: block;
+  }
+
+  .pl-hero-texto {
+    position: absolute;
+    inset: auto auto 0 0;
+    padding: rem(16px) rem(20px);
+    max-width: 65%;
+    color: $cor-trigo;
+    background: linear-gradient(90deg, rgba($cor-marrom-escuro, 0.85), rgba($cor-marrom-escuro, 0));
+    border-radius: 0 $raio-padrao 0 0;
+
+    h2 {
+      color: $cor-trigo;
+      font-size: clamp(1.1rem, 0.8rem + 1.6vw, 2rem);
+    }
+
+    p {
+      font-size: clamp(0.7rem, 0.65rem + 0.3vw, 0.9rem);
+      opacity: 0.9;
+    }
+  }
+
+  @include a-partir-de($breakpoint-lg) {
+    aspect-ratio: 16 / 5;
+
+    .pl-hero-texto {
+      padding: rem(32px);
+    }
+  }
+}
+
+/* ---------- Grade de métricas do card (CSS Grid puro) ---------- */
+.pl-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(rem(90px), 1fr));
+  gap: rem(8px);
+}
+
+.pl-metrica {
+  @include cartao(#f8f5ef);
+  padding: 0.5em 0.75em;
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.6rem;
+
+  span {
+    font-size: 0.7em;
+    color: var(--pl-gray-700);
+  }
+
+  strong {
+    font-size: 0.95em;
+    color: $cor-marrom-escuro;
+  }
+}
+
+.pl-metrica-clima strong {
+  color: $cor-teal;
+}
+
+/* ---------- Ajustes dos cards dinâmicos ---------- */
+.card.pl-card {
+  @include cartao;
+}
+
+.btn-favorito .material-symbols-outlined {
+  transition: transform 0.15s ease;
+}
+
+.btn-favorito:hover .material-symbols-outlined {
+  transform: scale(1.2);
+}
+
+#btnFavoritos.active {
+  background: var(--pl-red-surface);
+  border-color: var(--pl-red-700);
+}
+
+.fill-1 {
+  font-variation-settings: 'FILL' 1;
+}
+
+/* Espaço para a navegação inferior fixa no mobile */
+main {
+  padding-bottom: 5rem !important;
+
+  @include a-partir-de($breakpoint-lg) {
+    padding-bottom: 2rem !important;
+  }
+}

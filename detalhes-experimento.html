@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pão Lab - Ficha Técnica #028</title>
-    <!-- Bootstrap 5.3 Local -->
-    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap 5.3 via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
     <!-- Pão Lab Custom Styles & Tokens -->
     <link rel="stylesheet" href="css/custom.css" />
     
@@ -93,12 +93,12 @@
               <span class="material-symbols-outlined fs-5">arrow_back</span>
             </a>
             <div>
-              <span class="font-heading fw-bold fs-6 d-block lh-1" style="color: var(--pl-brown-900)">Ficha #028</span>
-              <small class="font-mono text-muted" style="font-size: 0.65rem">Sourdough Rústico</small>
+              <span class="font-heading fw-bold fs-6 d-block lh-1" style="color: var(--pl-brown-900)"><span class="ficha-titulo">Ficha</span></span>
+              <small class="font-mono text-muted" style="font-size: 0.65rem">Ficha Técnica</small>
             </div>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <span class="material-symbols-outlined text-danger fill-1 fs-5">favorite</span>
+
           </div>
         </header>
 
@@ -107,7 +107,7 @@
           <div class="d-flex align-items-center gap-3">
             <a href="laboratorio.html" class="text-decoration-none text-muted font-mono" style="font-size: 0.8rem">Laboratório</a>
             <span class="text-muted">/</span>
-            <span class="fw-semibold font-heading" style="font-size: 0.85rem; color: var(--pl-brown-900)">Ficha #028</span>
+            <span class="fw-semibold font-heading" style="font-size: 0.85rem; color: var(--pl-brown-900)"><span class="ficha-titulo">Ficha Técnica</span></span>
           </div>
           <div class="d-flex align-items-center gap-3">
           </div>
@@ -115,400 +115,9 @@
 
         <!-- CONTEÚDO PRINCIPAL -->
         <main class="flex-grow-1 p-3 p-lg-4 px-lg-5 pb-5">
-          
-          <!-- Top Header & Ações Desktop (Oculto em mobile) -->
-          <div class="d-none d-lg-flex justify-content-between align-items-end mb-4">
-            <div>
-              <div class="d-flex align-items-center gap-2 mb-2">
-                <a href="laboratorio.html" class="btn btn-sm btn-outline-secondary font-mono py-0 px-2" style="font-size: 0.75rem">
-                  &larr; Voltar ao Laboratório
-                </a>
-                <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1">Sourdough</span>
-                <span class="text-danger d-flex align-items-center gap-1 font-mono" style="font-size: 0.75rem">
-                  <span class="material-symbols-outlined fs-6 fill-1">favorite</span> Favorito
-                </span>
-                <span class="text-muted font-mono" style="font-size: 0.75rem">Ensaio #028 &bull; 25/08/2026</span>
-              </div>
-              <h1 class="font-heading display-6 fw-bold m-0" style="color: var(--pl-brown-900)">
-                Ficha Técnica: Sourdough Rústico 78%
-              </h1>
-              <p class="text-muted m-0 mt-1 font-inter">
-                Farinha Anaconda Tipo 1 + 20% Trigo Integral Orgânico moído em pedra artesanal.
-              </p>
-            </div>
-            <div class="d-flex gap-2">
-              <button type="button" class="btn btn-pl-danger-outline d-flex align-items-center gap-1 border border-danger text-danger rounded px-3 py-2 font-heading" data-bs-toggle="modal" data-bs-target="#modalExcluir">
-                <span class="material-symbols-outlined fs-5">delete</span>
-                <span>Excluir</span>
-              </button>
-              <a href="novo-experimento.html" class="btn btn-pl-primary d-flex align-items-center gap-2 shadow-sm text-white rounded px-3 py-2 text-decoration-none font-heading" style="background: var(--pl-brown-700);">
-                <span class="material-symbols-outlined fs-5">edit</span>
-                <span>Editar Ficha</span>
-              </a>
-            </div>
+          <div id="detalhe">
+            <p class="text-muted font-mono"><span class="spinner-border spinner-border-sm"></span> Carregando ficha...</p>
           </div>
-
-          <!-- Cabeçalho do Experimento (Apenas Mobile) -->
-          <section class="pl-card p-3 mb-3 d-lg-none bg-white border rounded shadow-sm">
-            <div class="d-flex justify-content-between align-items-start mb-2">
-              <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Sourdough</span>
-              <span class="font-mono text-muted" style="font-size: 0.75rem">25/08/2026</span>
-            </div>
-            <h1 class="font-heading fs-4 fw-bold mb-1" style="color: var(--pl-brown-900)">Sourdough Rústico 78%</h1>
-            <p class="text-muted font-mono mb-0" style="font-size: 0.8rem">Farinha Anaconda Tipo 1 + 20% Trigo Integral Artesanal</p>
-          </section>
-
-          <!-- 2 Colunas de Detalhes -->
-          <div class="row g-3 g-lg-4 mb-lg-5">
-            <!-- Coluna Esquerda: Balanço Fundamental & Cronograma (7 Colunas em lg) -->
-            <div class="col-12 col-lg-7 d-flex flex-column gap-3 gap-lg-4">
-              
-              <!-- Módulo Climático Registrado no Dia (Mobile Only) -->
-              <section class="pl-climate-module p-3 d-lg-none bg-white border rounded shadow-sm">
-                <div class="d-flex justify-content-between align-items-center mb-2 pb-1 border-bottom border-teal-subtle">
-                  <div class="d-flex align-items-center gap-1">
-                    <span class="material-symbols-outlined fs-6 text-teal">thermostat</span>
-                    <span class="font-mono fw-bold text-uppercase" style="font-size: 0.75rem; color: var(--pl-teal-800)">Bioclima no Ensaio</span>
-                  </div>
-                  <span class="pl-badge bg-white font-mono border rounded px-2 py-1" style="color: var(--pl-teal-800); font-size: 0.7rem">Open-Meteo Registrado</span>
-                </div>
-                <div class="row g-2 text-center">
-                  <div class="col-6">
-                    <small class="text-muted d-block font-mono" style="font-size: 0.65rem">Temp. Ambiente</small>
-                    <div class="metric-val fs-4 fw-bold text-dark">19.5<span class="fs-6 fw-normal ms-1">°C</span></div>
-                  </div>
-                  <div class="col-6">
-                    <small class="text-muted d-block font-mono" style="font-size: 0.65rem">Umidade Relativa</small>
-                    <div class="metric-val fs-4 fw-bold text-dark">82<span class="fs-6 fw-normal ms-1">%</span></div>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Parâmetros da Massa (Bento Matrix) - Mobile Only -->
-              <section class="pl-card p-3 d-lg-none bg-white border rounded shadow-sm">
-                <div class="d-flex align-items-center gap-1 mb-2 pb-1 border-bottom">
-                  <span class="material-symbols-outlined fs-6" style="color: var(--pl-brown-700)!important;">tune</span>
-                  <h2 class="font-heading fs-6 fw-bold m-0" style="color: var(--pl-brown-900)">Fórmula &amp; Parâmetros</h2>
-                </div>
-
-                <div class="row g-2 mb-3">
-                  <div class="col-6">
-                    <div class="p-2 bg-light rounded border text-center font-mono">
-                      <small class="text-muted d-block" style="font-size: 0.65rem">Hidratação</small>
-                      <div class="fs-4 fw-bold" style="color: var(--pl-brown-700)">78%</div>
-                      <small class="text-muted" style="font-size: 0.65rem">390g água</small>
-                    </div>
-                  </div>
-                  <div class="col-6">
-                    <div class="p-2 bg-light rounded border text-center font-mono">
-                      <small class="text-muted d-block" style="font-size: 0.65rem">Fermentação</small>
-                      <div class="fs-4 fw-bold" style="color: var(--pl-brown-700)">18h</div>
-                      <small class="text-muted" style="font-size: 0.65rem">4h temp + 14h frio</small>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Tabela Compacta de Ingredientes -->
-                <div class="font-mono" style="font-size: 0.75rem">
-                  <div class="d-flex justify-content-between py-1 border-bottom">
-                    <span class="text-muted">Farinha Base (Anaconda T1)</span>
-                    <strong>400g (80%)</strong>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 border-bottom">
-                    <span class="text-muted">Trigo Integral em Pedra</span>
-                    <strong>100g (20%)</strong>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 border-bottom">
-                    <span class="text-muted">Fermento Mãe (Levain 100%)</span>
-                    <strong>100g (20%)</strong>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 border-bottom">
-                    <span class="text-muted">Água Mineral Fria</span>
-                    <strong>390g (78%)</strong>
-                  </div>
-                  <div class="d-flex justify-content-between py-1">
-                    <span class="text-muted">Sal Marinho Moído</span>
-                    <strong>10g (2.0%)</strong>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Tabela Completa de Formulação (Desktop Only) -->
-              <div class="pl-card p-4 d-none d-lg-block bg-white border rounded shadow-sm">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="material-symbols-outlined fs-5" style="color: var(--pl-brown-700)">tune</span>
-                    <h2 class="font-heading fs-5 fw-bold m-0" style="color: var(--pl-brown-900)">Balanço de Formulação do Padeiro</h2>
-                  </div>
-                  <span class="pl-badge pl-badge-amber font-mono bg-warning bg-opacity-25 text-dark rounded px-2 py-1" style="font-size: 0.75rem">Base: 500g Farinha (100%)</span>
-                </div>
-
-                <div class="table-responsive">
-                  <table class="table table-sm table-hover align-middle font-mono mb-0" style="font-size: 0.85rem">
-                    <thead class="table-light">
-                      <tr>
-                        <th>Ingrediente</th>
-                        <th>Classificação</th>
-                        <th class="text-end">Peso (g)</th>
-                        <th class="text-end">Baker's %</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="fw-semibold">Farinha de Trigo Tipo 1</td>
-                        <td class="text-muted">Anaconda (12.5% proteína)</td>
-                        <td class="text-end">400g</td>
-                        <td class="text-end fw-bold">80.0%</td>
-                      </tr>
-                      <tr>
-                        <td class="fw-semibold">Trigo Integral Artesanal</td>
-                        <td class="text-muted">Moagem fina em pedra</td>
-                        <td class="text-end">100g</td>
-                        <td class="text-end fw-bold">20.0%</td>
-                      </tr>
-                      <tr>
-                        <td class="fw-semibold">Água Filtrada Mineral</td>
-                        <td class="text-muted">Temperatura da água: 18°C</td>
-                        <td class="text-end">390g</td>
-                        <td class="text-end fw-bold" style="color: var(--pl-brown-700)">78.0%</td>
-                      </tr>
-                      <tr>
-                        <td class="fw-semibold">Fermento Natural (Levain)</td>
-                        <td class="text-muted">San Francisco (100% hidr.)</td>
-                        <td class="text-end">100g</td>
-                        <td class="text-end fw-bold">20.0%</td>
-                      </tr>
-                      <tr>
-                        <td class="fw-semibold">Sal Marinho Fino</td>
-                        <td class="text-muted">Não iodado refinado</td>
-                        <td class="text-end">10g</td>
-                        <td class="text-end fw-bold">2.0%</td>
-                      </tr>
-                    </tbody>
-                    <tfoot class="table-light">
-                      <tr class="fw-bold">
-                        <td colspan="2">Massa Total Resultante</td>
-                        <td class="text-end">1.000g</td>
-                        <td class="text-end">200.0%</td>
-                      </tr>
-                    </tfoot>
-                  </table>
-                </div>
-              </div>
-
-              <!-- Módulo Bioclimático Registrado (Desktop Only) -->
-              <div class="pl-climate-module p-4 d-none d-lg-block bg-white border rounded shadow-sm">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-teal-subtle">
-                  <div class="d-flex align-items-center gap-2">
-                    <span class="material-symbols-outlined fs-5 text-teal">thermostat</span>
-                    <h2 class="font-mono fs-6 fw-bold text-uppercase m-0">Bioclima Capturado no Ensaio</h2>
-                  </div>
-                  <span class="pl-badge bg-white font-mono shadow-sm border rounded px-2 py-1" style="color: var(--pl-teal-800); font-size: 0.75rem">
-                    Open-Meteo Historical Snapshot
-                  </span>
-                </div>
-
-                <div class="row g-3 text-center">
-                  <div class="col-4">
-                    <div class="bg-white p-3 rounded border">
-                      <small class="text-uppercase text-muted font-mono" style="font-size: 0.7rem">Temp. Ambiente</small>
-                      <div class="metric-val fs-3 fw-bold">19.5<span class="fs-6 fw-normal">°C</span></div>
-                      <small class="text-muted font-mono" style="font-size: 0.7rem">Curitiba - PR</small>
-                    </div>
-                  </div>
-                  <div class="col-4">
-                    <div class="bg-white p-3 rounded border">
-                      <small class="text-uppercase text-muted font-mono" style="font-size: 0.7rem">Umidade do Ar</small>
-                      <div class="metric-val fs-3 fw-bold">82<span class="fs-6 fw-normal">%</span></div>
-                      <small class="text-muted font-mono" style="font-size: 0.7rem">Alta umidade</small>
-                    </div>
-                  </div>
-                  <div class="col-4">
-                    <div class="bg-white p-3 rounded border">
-                      <small class="text-uppercase text-muted font-mono" style="font-size: 0.7rem">Fermentação Total</small>
-                      <div class="metric-val fs-3 fw-bold">18<span class="fs-6 fw-normal">h</span></div>
-                      <small class="text-muted font-mono" style="font-size: 0.7rem">4h b. + 14h f.</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Cronograma de Fermentação (Desktop Only) -->
-              <div class="pl-card p-4 d-none d-lg-block bg-white border rounded shadow-sm">
-                <div class="d-flex align-items-center gap-2 mb-3 pb-2 border-bottom">
-                  <span class="material-symbols-outlined fs-5" style="color: var(--pl-brown-700)">schedule</span>
-                  <h2 class="font-heading fs-5 fw-bold m-0" style="color: var(--pl-brown-900)">Linha do Tempo de Fermentação</h2>
-                </div>
-
-                <div class="d-flex flex-column gap-3 font-mono" style="font-size: 0.8rem">
-                  <div class="d-flex gap-3 align-items-start">
-                    <span class="pl-badge pl-badge-category text-nowrap bg-light border rounded px-2 py-1">00:00 - 00:45</span>
-                    <div>
-                      <strong>Autólise Completa</strong>
-                      <div class="text-muted">Mistura de 400g farinha Anaconda + 100g integral com 390g água fria (sem sal e sem fermento).</div>
-                    </div>
-                  </div>
-                  <div class="d-flex gap-3 align-items-start">
-                    <span class="pl-badge pl-badge-success text-nowrap bg-success bg-opacity-10 text-success rounded px-2 py-1">00:45 - 02:45</span>
-                    <div>
-                      <strong>Inoculação &amp; Dobras de Reforço (4x)</strong>
-                      <div class="text-muted">Incorporação de 100g levain ativo + 10g sal. 4 séries de Stretch &amp; Fold a cada 30 min.</div>
-                    </div>
-                  </div>
-                  <div class="d-flex gap-3 align-items-start">
-                    <span class="pl-badge pl-badge-amber text-nowrap bg-warning bg-opacity-25 text-dark rounded px-2 py-1">02:45 - 04:45</span>
-                    <div>
-                      <strong>Primeira Fermentação em Bloco</strong>
-                      <div class="text-muted">Descanso em caixa transparente a 19.5°C até crescimento volumétrico de aproximadamente 55%.</div>
-                    </div>
-                  </div>
-                  <div class="d-flex gap-3 align-items-start">
-                    <span class="pl-badge pl-badge-teal text-nowrap bg-info bg-opacity-10 text-info rounded px-2 py-1 border border-info border-opacity-25">04:45 - 18:45</span>
-                    <div>
-                      <strong>Retardo a Frio (Segunda Fermentação)</strong>
-                      <div class="text-muted">Pré-modelagem, descanso de bancada de 20 min, modelagem batard e repouso a 4°C por 14 horas.</div>
-                    </div>
-                  </div>
-                  <div class="d-flex gap-3 align-items-start">
-                    <span class="pl-badge pl-badge-category text-nowrap bg-light border rounded px-2 py-1">18:45 - 19:30</span>
-                    <div>
-                      <strong>Forno de Alta Temperatura</strong>
-                      <div class="text-muted">Panela de ferro fundido a 240°C: 20 min tampado com pedras de gelo para vapor + 25 min destampado.</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Coluna Direita: Análise Sensorial & Notas (5 Colunas em lg) -->
-            <div class="col-12 col-lg-5 d-flex flex-column gap-3 gap-lg-4">
-              
-              <!-- Avaliação Sensorial / Degustação -->
-              <section class="pl-card p-3 p-lg-4 bg-white border rounded shadow-sm">
-                <div class="d-flex justify-content-between align-items-center mb-2 mb-lg-3 pb-1 pb-lg-2 border-bottom">
-                  <div class="d-flex align-items-center gap-1 gap-lg-2">
-                    <span class="material-symbols-outlined fs-6 fs-lg-5 text-warning" style="color: var(--pl-amber-500)!important;">award_star</span>
-                    <h2 class="font-heading fs-6 fs-lg-5 fw-bold m-0" style="color: var(--pl-brown-900)">
-                      <span class="d-lg-none">Avaliação Sensorial</span>
-                      <span class="d-none d-lg-inline">Degustação Sensorial</span>
-                    </h2>
-                  </div>
-                  <div class="d-none d-lg-flex align-items-center gap-1 bg-light px-2 py-0.5 rounded border">
-                    <span class="material-symbols-outlined pl-star fill-1 text-warning fs-5">star</span>
-                    <span class="font-mono fw-bold fs-5" style="color: var(--pl-amber-700)">5.0</span>
-                  </div>
-                </div>
-
-                <div class="d-flex flex-column gap-2 gap-lg-3">
-                  <!-- Geral -->
-                  <div class="d-lg-none d-flex justify-content-between align-items-center">
-                    <div>
-                      <strong class="d-block" style="font-size: 0.8rem">Geral (Salto &amp; Aroma)</strong>
-                      <small class="text-muted font-mono" style="font-size: 0.7rem">Excelente acidez láctica</small>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                      <span class="material-symbols-outlined pl-star fill-1 fs-6 text-warning">star</span>
-                      <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">5.0</span>
-                    </div>
-                  </div>
-
-                  <div class="d-none d-lg-block p-3 bg-light rounded border">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                      <strong style="color: var(--pl-brown-900)">Geral &bull; Equilíbrio &amp; Sabor</strong>
-                      <div class="d-flex gap-0.5 text-warning">
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                      </div>
-                    </div>
-                    <small class="text-muted d-block font-mono" style="font-size: 0.75rem">Aroma acastanhado com notas lácticas e fermentação limpa sem acidez acética agressiva.</small>
-                  </div>
-
-                  <!-- Miolo -->
-                  <div class="d-lg-none d-flex justify-content-between align-items-center pt-2 border-top">
-                    <div>
-                      <strong class="d-block" style="font-size: 0.8rem">Miolo &amp; Alvéolos</strong>
-                      <small class="text-muted font-mono" style="font-size: 0.7rem">Aeração irregular e gelatinizada</small>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                      <span class="material-symbols-outlined pl-star fill-1 fs-6 text-warning">star</span>
-                      <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">5.0</span>
-                    </div>
-                  </div>
-
-                  <div class="d-none d-lg-block p-3 bg-light rounded border">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                      <strong style="color: var(--pl-brown-900)">Miolo &bull; Alveolagem &amp; Gel</strong>
-                      <div class="d-flex gap-0.5 text-warning">
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                      </div>
-                    </div>
-                    <small class="text-muted d-block font-mono" style="font-size: 0.75rem">Estrutura alveolar aberta e uniforme, textura translúcida, umedecida e brilhante.</small>
-                  </div>
-
-                  <!-- Crosta -->
-                  <div class="d-lg-none d-flex justify-content-between align-items-center pt-2 border-top">
-                    <div>
-                      <strong class="d-block" style="font-size: 0.8rem">Crosta &amp; Caramelização</strong>
-                      <small class="text-muted font-mono" style="font-size: 0.7rem">Bolhas crocantes e dourado intenso</small>
-                    </div>
-                    <div class="d-flex align-items-center gap-1">
-                      <span class="material-symbols-outlined pl-star fill-1 fs-6 text-warning">star</span>
-                      <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">4.8</span>
-                    </div>
-                  </div>
-
-                  <div class="d-none d-lg-block p-3 bg-light rounded border">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                      <strong style="color: var(--pl-brown-900)">Crosta &bull; Caramelização &amp; Estalo</strong>
-                      <div class="d-flex gap-0.5 text-warning">
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6">star</span>
-                        <span class="material-symbols-outlined pl-star fill-1 fs-6 text-muted">star</span>
-                      </div>
-                    </div>
-                    <small class="text-muted d-block font-mono" style="font-size: 0.75rem">Bolhas finas (blisters) espalhadas pela crosta, crocância estaladiça e espiga aberta com pestana proeminente.</small>
-                  </div>
-                </div>
-              </section>
-
-              <!-- Diário e Notas de Bancada -->
-              <section class="pl-card p-3 p-lg-4 bg-white border rounded shadow-sm">
-                <div class="d-flex align-items-center gap-1 gap-lg-2 mb-2 mb-lg-3 pb-1 pb-lg-2 border-bottom">
-                  <span class="material-symbols-outlined fs-6 fs-lg-5 text-primary" style="color: var(--pl-brown-700)!important;">edit_note</span>
-                  <h2 class="font-heading fs-6 fs-lg-5 fw-bold m-0" style="color: var(--pl-brown-900)">Diário e Notas de Bancada</h2>
-                </div>
-                
-                <p class="d-lg-none text-muted font-mono mb-0" style="font-size: 0.8rem; line-height: 1.6">
-                  Autólise de 45 minutos apenas com farinha e água. Inoculação do levain no pico máximo. 4 sessões de dobras (stretch and fold) a cada 30 minutos. Fermentação em bloco por 4 horas à temperatura de bancada, seguido de modelagem batard e descanso a frio por 14h em câmara a 4°C. Assamento em panela de ferro pré-aquecida a 240°C: 20 min com vapor e tampa, mais 25 min destampado para caramelização profunda.
-                </p>
-
-                <p class="d-none d-lg-block font-mono text-muted mb-0" style="font-size: 0.85rem; line-height: 1.7">
-                  "O blend de 20% de farinha de trigo integral moída em moinho de pedra elevou significativamente a absorção de água, permitindo subir para 78% de hidratação sem perder a sustentação estrutural na modelagem em batard. O corte longitudinal com lâmina curva a 30 graus gerou uma pestana espetacular com expansão vertical vigorosa dentro da panela de ferro. A alta umidade do dia (82%) manteve a superfície úmida durante a fermentação em banneton, resultando em formação rica de microbolhas estaladiças na crosta."
-                </p>
-              </section>
-
-            </div>
-          </div>
-
-          <!-- Botões de Ação na Ficha (Mobile Only) -->
-          <div class="d-flex d-lg-none gap-2 pt-2">
-            <button type="button" class="btn btn-pl-danger-outline flex-grow-1 text-center font-mono border border-danger text-danger rounded" style="font-size: 0.85rem" data-bs-toggle="modal" data-bs-target="#modalExcluir">
-              <span class="material-symbols-outlined fs-6 align-middle me-1">delete</span> Excluir
-            </button>
-            <a href="novo-experimento.html" class="btn btn-pl-primary flex-grow-2 text-center font-mono text-white rounded" style="font-size: 0.85rem; background: var(--pl-brown-700);">
-              <span class="material-symbols-outlined fs-6 align-middle me-1">edit</span> Editar Ficha
-            </a>
-          </div>
-
         </main>
 
         <!-- RODAPÉ DESKTOP -->
@@ -537,85 +146,12 @@
     </div>
 
     
-    <!-- MODAL EXCLUIR EXPERIMENTO -->
-    <div class="modal fade" id="modalExcluir" tabindex="-1" aria-labelledby="modalExcluirLabel" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content" style="background: transparent; border: none; box-shadow: none;">
-          <!-- Mobile Layout -->
-          <div class="pl-card p-4 shadow-lg w-100 text-center bg-white d-lg-none" style="border-radius: 1.25rem; border: 1.5px solid var(--pl-border)">
-            <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 56px; height: 56px; background-color: var(--pl-red-surface); border: 1.5px solid var(--pl-red-border);">
-              <span class="material-symbols-outlined fs-2" style="color: var(--pl-red-700)">delete_forever</span>
-            </div>
-            <h1 class="font-heading fs-5 fw-bold mb-2" style="color: var(--pl-brown-900)" id="modalExcluirLabel">Excluir experimento?</h1>
-            <p class="text-muted font-mono mb-4" style="font-size: 0.8rem; line-height: 1.5">
-              Tem certeza de que deseja remover a ficha do
-              <strong>"Sourdough Rústico 78%"</strong> (Lote #028)? Esta ação é permanente e apagará
-              todos os dados de formulação e notas sensoriais.
-            </p>
-            <div class="d-flex flex-column gap-2">
-              <button type="button" class="btn btn-pl-danger py-2 font-mono d-flex align-items-center justify-content-center gap-1" data-bs-dismiss="modal">
-                <span class="material-symbols-outlined fs-5">delete</span>
-                <span>Sim, excluir experimento</span>
-              </button>
-              <button type="button" class="btn btn-pl-secondary py-2 font-mono" data-bs-dismiss="modal">
-                Cancelar e manter ficha
-              </button>
-            </div>
-          </div>
 
-          <!-- Desktop Layout -->
-          <div class="pl-modal p-4 shadow-lg bg-white d-none d-lg-flex flex-column w-100" style="border-radius: 1.25rem">
-            <!-- Header com Ícone de Alerta -->
-            <div class="d-flex align-items-start gap-3 mb-3">
-              <div class="rounded-circle p-3 d-flex align-items-center justify-content-center"
-                   style="background-color: var(--pl-red-surface); border: 1.5px solid var(--pl-red-border); width: 56px; height: 56px; flex-shrink: 0;">
-                <span class="material-symbols-outlined fs-2" style="color: var(--pl-red-700)">delete_forever</span>
-              </div>
-              <div>
-                <span class="pl-badge pl-badge-amber font-mono mb-1" style="font-size: 0.7rem">Ação Destrutiva</span>
-                <h2 class="font-heading fs-4 fw-bold m-0" style="color: var(--pl-brown-900)">Excluir Experimento?</h2>
-              </div>
-            </div>
 
-            <!-- Dados do Experimento -->
-            <div class="p-3 rounded-3 mb-3 border font-mono" style="background-color: var(--pl-wheat-100); font-size: 0.85rem">
-              <div class="d-flex justify-content-between mb-1">
-                <span class="text-muted">Batelada / Registro:</span>
-                <strong style="color: var(--pl-brown-900)">Sourdough Rústico 78%</strong>
-              </div>
-              <div class="d-flex justify-content-between mb-1">
-                <span class="text-muted">Lote / Data:</span>
-                <span>#028 &bull; 25/08/2026</span>
-              </div>
-              <div class="d-flex justify-content-between">
-                <span class="text-muted">Fórmula:</span>
-                <span>Anaconda T1 + Integral (78% hidratação)</span>
-              </div>
-            </div>
-
-            <!-- Descrição do Impacto -->
-            <p class="text-muted font-mono mb-4" style="font-size: 0.85rem; line-height: 1.6">
-              Esta ação é irreversível. A exclusão removerá permanentemente todos os parâmetros de
-              formulação, os registros meteorológicos da Open-Meteo e as notas sensoriais vinculadas a
-              este ensaio.
-            </p>
-
-            <!-- Botões de Ação -->
-            <div class="d-flex justify-content-end gap-3 pt-2 border-top">
-              <button type="button" class="btn btn-pl-secondary px-4 py-2 font-mono" data-bs-dismiss="modal">
-                Cancelar e Manter
-              </button>
-              <button type="button" class="btn btn-pl-danger px-4 py-2 font-mono d-flex align-items-center gap-2 shadow" data-bs-dismiss="modal">
-                <span class="material-symbols-outlined fs-5">delete</span>
-                <span>Confirmar Exclusão</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bootstrap 5.3 Bundle JS Local -->
-    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Dependências via CDN + scripts da página -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script type="module" src="js/pages/detalhes-experimento.js"></script>
   </body>
 </html>

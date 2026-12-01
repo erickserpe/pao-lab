@@ -23,7 +23,7 @@ A aplicação integra a **Open-Meteo API** para consultar automaticamente a temp
 ## 🎨 Prototipação & Design System
 
 - **🧪 Protótipo navegável no Stitch (8 telas, mobile + desktop):** [Acessar Protótipo](https://stitch.withgoogle.com/projects/1469762731380819316)
-- **🎨 Refinamento no Figma:** _[link a ser adicionado após o refinamento do UI Kit]_
+- **🎨 Refinamento no Figma:** _não utilizado (protótipo feito integralmente no Stitch)_
 - **📐 Design System:** [Documentação do Design System](docs/design-system.md)
 - **📐 Arquitetura de Software:** [Documentação de Arquitetura](docs/architecture.md)
 
@@ -33,11 +33,13 @@ A aplicação integra a **Open-Meteo API** para consultar automaticamente a temp
 
 - **Framework CSS:** [Bootstrap 5.3.8](https://getbootstrap.com/)
 - **Bibliotecas & Dependências JavaScript:**
-  - [Bootstrap 5 Bundle JS](https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js) (Navbar, Cards, Modais, Tooltips)
+  - [Bootstrap 5 Bundle JS](https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js) (Navbar, Cards, Modais, Tooltips)
   - [jQuery 3.7.1](https://jquery.com/) (Manipulação do DOM e animações)
   - [jQuery Mask Plugin 1.14.16](https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js) (Máscaras de inputs no formulário)
   - [Open-Meteo API](https://open-meteo.com/) (Fetch API meteorológica pública)
   - [JSON Server 0.17.4](https://github.com/typicode/json-server) (Backend RESTful fake local)
+  - [Sass](https://sass-lang.com/) (pré-processador CSS, dev)
+  - ESLint + Prettier (qualidade de código, dev)
 
 📄 Versões exatas, critérios de avaliação e justificativa técnica completa em **[`docs/spec.md`](docs/spec.md)**.
 
@@ -59,21 +61,55 @@ Não exige API key (sem cadastro/autenticação, o que elimina um ponto de fric�
 
 ## ✅ Checklist de Funcionalidades
 
-O acompanhamento detalhado do status dos Indicadores de Desempenho (IDs) e Resultados de Aprendizagem (RAs) da matriz da UTFPR está documentado no arquivo exclusivo:
+### Escopo mínimo
 
-📄 **[Acessar Checklist de Funcionalidades e IDs (RAs)](docs/checklist.md)**
+- [x] Pelo menos 3 páginas HTML distintas (`painel`, `laboratorio`, `novo-experimento`, `detalhes-experimento`)
+- [x] Todas as páginas responsivas (mobile e desktop)
+- [x] Componentes do Bootstrap (Card, Navbar/Offcanvas, Modal, Toast, Badge, Form, Table)
+- [x] Formulário com campos obrigatórios e validação (HTML5 + Regex + Bootstrap)
+- [x] Persistência com Web Storage (`localStorage` e `sessionStorage`)
+- [x] Listagem em cards com editar/excluir
+- [x] Integração com JSON Server (duas entidades: `experimentos` e `farinhas`)
+- [x] Consumo de API pública (Open-Meteo)
 
----
+### RA1 — Frameworks CSS e layouts responsivos
 
-## ✅ Checklist da Atividade 06
+- [x] **ID 01** — Protótipo mobile e desktop no Stitch.
+- [x] **ID 02** — Layout com o grid/flex do Bootstrap 5 (`row`, `col-*`, `d-flex`).
+- [x] **ID 03** — Layout em CSS puro com Grid (`.pl-metricas`, `scss/main.scss`).
+- [x] **ID 04** — Componentes Bootstrap (cards, buttons, badges) e componentes JS (Modal, Toast, Offcanvas).
+- [x] **ID 05** — Unidades relativas (`rem`, `em`, `%`, `vh`, `vw`) e função `rem()` no Sass.
+- [x] **ID 06** — Design System aplicado ([docs/design-system.md](docs/design-system.md)).
+- [x] **ID 07** — Sass (SCSS) com variáveis, mixins (`a-partir-de`, `cartao`) e função (`rem()`) em `scss/`.
+- [x] **ID 08** — Tipografia fluida com `clamp()` (`.pl-titulo-pagina`, hero, `body`).
+- [x] **ID 09** — Imagem responsiva com `object-fit: cover` e container com `aspect-ratio`.
+- [x] **ID 10** — Imagens em WebP com `<picture>` + `srcset`/`sizes` (`assets/img`).
 
-- [x] Configurei minha identidade no Git
-- [x] Clonei o repositório do meu projeto
-- [x] Inicializei o NPM (package.json)
-- [x] Criei o .gitignore ignorando node_modules e .env
-- [x] Instalei jquery e uuid como dependências de produção
-- [x] Instalei gh-pages como dependência de desenvolvimento
-- [x] Fiz commit e push para a branch main
+### RA2 — Formulários e validações
+
+- [x] **ID 11** — Validação nativa (`required`, `min`, `max`, `minlength`, `maxlength`) com mensagens de erro/sucesso.
+- [x] **ID 12** — Regex para nome, data (dd/mm/aaaa) e temperatura manual (`js/pages/novo-experimento.js`).
+- [x] **ID 13** — Radio (categoria), select (farinha, notas, cidade, ordenação) e checkbox (favorito).
+- [x] **ID 14** — `localStorage` (cidade escolhida e banco local no GitHub Pages) e `sessionStorage` (filtros do Laboratório).
+
+### RA3 — Ferramentas
+
+- [x] **ID 15** — Node.js + NPM (`package.json`).
+- [x] **ID 16** — Git/GitHub na branch `main` com `.gitignore`.
+- [x] **ID 17** — README padronizado com checklist.
+- [x] **ID 18** — Estrutura modular (`/js/pages`, `/js/*.js`, `/scss`, `/css`, `/assets`, `/docs`).
+- [x] **ID 19** — ESLint e Prettier (`npm run lint`, `npm run format`).
+
+### RA4 — Bibliotecas JavaScript
+
+- [x] **ID 20** — jQuery para DOM, eventos e animações (`fadeIn`, `slideDown`, criação de cards).
+- [x] **ID 21** — jQuery Mask Plugin na data do experimento.
+
+### RA5 — Requisições assíncronas
+
+- [x] **ID 22** — `POST`, `PUT`, `PATCH` e `DELETE` no JSON Server (`js/api.js`).
+- [x] **ID 23** — `GET` para listar experimentos, ficha e farinhas.
+- [x] **ID 24** — Open-Meteo com `async/await`, `try/catch`, timeout e estado de erro (botão "Simular falha").
 
 ---
 
@@ -108,21 +144,28 @@ O acompanhamento detalhado do status dos Indicadores de Desempenho (IDs) e Resul
 
    O servidor ficará disponível em `http://localhost:3000`.
 
-4. **Abrir a aplicação:**
-   Abra o arquivo `index.html` com a extensão **Live Server** (VS Code) ou qualquer servidor estático local, mantendo o JSON Server rodando em paralelo.
+4. **(Opcional) Recompilar o Sass:**
+
+   ```bash
+   npm run sass
+   ```
+
+5. **Abrir a aplicação:**
+   Abra o `index.html` com a extensão **Live Server** (VS Code) ou qualquer servidor estático local (os scripts são módulos ES e não funcionam abrindo o arquivo direto com `file://`). Com o JSON Server rodando, os dados são gravados no `db.json`.
+
+> **GitHub Pages:** como não existe servidor no Pages, o `js/api.js` usa o próprio `db.json` como carga inicial e grava as alterações no `localStorage` do navegador. A mesma interface assíncrona (`async/await`) é usada nos dois modos. Um aviso amarelo aparece na tela quando o modo local está ativo.
+
+### Deploy no GitHub Pages
+
+Settings → Pages → Source: _Deploy from a branch_ → Branch `main` / pasta `/ (root)`. Todas as dependências (Bootstrap, jQuery, jQuery Mask) são carregadas via CDN.
 
 ---
 
 ## 🖼️ Telas da Aplicação
 
-O protótipo cobre 8 telas (fluxo completo + estados de negócio). Screenshots
-serão adicionados aqui conforme o desenvolvimento em HTML/CSS avançar:
-
-1. **Painel** — visão geral com clima atual, métricas e experimentos recentes
-2. **Novo Experimento** — formulário de cadastro/edição
-3. **Laboratório** — histórico completo com busca, filtro e ordenação
-4. **Detalhes do Experimento** — ficha de leitura do registro
-5. **Confirmar Exclusão** — modal de confirmação
-6. **Aviso: Clima Indisponível** — estado de erro não-bloqueante da API pública
-7. **Sucesso ao Salvar** — feedback de confirmação
-8. **Laboratório Vazio** — estado vazio
+| Tela                 | Desktop                                                              | Mobile                                                             |
+| -------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Painel               | ![Painel desktop](docs/screenshots/painel-desktop.png)               | ![Painel mobile](docs/screenshots/painel-mobile.png)               |
+| Laboratório          | ![Laboratório desktop](docs/screenshots/laboratorio-desktop.png)     | ![Laboratório mobile](docs/screenshots/laboratorio-mobile.png)     |
+| Novo Experimento     | ![Formulário desktop](docs/screenshots/novo-experimento-desktop.png) | ![Formulário mobile](docs/screenshots/novo-experimento-mobile.png) |
+| Ficha do Experimento | ![Ficha desktop](docs/screenshots/detalhes-experimento-desktop.png)  | ![Ficha mobile](docs/screenshots/detalhes-experimento-mobile.png)  |

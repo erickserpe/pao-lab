@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pão Lab - Painel do Padeiro</title>
-    <!-- Bootstrap 5.3 Local -->
-    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap 5.3 via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
     <!-- Pão Lab Custom Styles & Tokens -->
     <link rel="stylesheet" href="css/custom.css" />
     
@@ -113,7 +113,7 @@
           <div class="d-flex align-items-center gap-3">
             <span class="pl-badge pl-badge-teal font-mono bg-info bg-opacity-10 text-info rounded px-2 py-1 d-flex align-items-center gap-1">
               <span class="material-symbols-outlined fs-6">cloud_sync</span>
-              Open-Meteo: 24.5°C &bull; 68% UR
+              <span id="climaBadge">Open-Meteo: consultando...</span>
             </span>
           </div>
         </header>
@@ -147,7 +147,7 @@
                   </div>
                   <span class="pl-badge bg-white text-teal font-mono border rounded px-1 px-lg-2 py-1 d-flex align-items-center shadow-sm" style="color: var(--pl-teal-800); font-size: 0.7rem">
                     <span class="spinner-grow spinner-grow-sm me-1" style="width: 6px; height: 6px; color: var(--pl-teal-800)" role="status"></span>
-                    <span class="d-none d-lg-inline">Open-Meteo Sincronizado</span>
+                    <span class="d-none d-lg-inline">Open-Meteo ao vivo</span>
                     <span class="d-lg-none">Ativo</span>
                   </span>
                 </div>
@@ -161,7 +161,7 @@
                       </div>
                       <div>
                         <small class="text-uppercase fw-semibold d-block text-muted font-mono" style="font-size: 0.65rem;">Temp. Ambiente</small>
-                        <div class="metric-val fs-4 fs-lg-3 lh-1 fw-bold text-dark">24.5<span class="fs-6 fw-normal ms-1">°C</span></div>
+                        <div class="metric-val fs-4 fs-lg-3 lh-1 fw-bold text-dark"><span id="tempAtual">--</span><span class="fs-6 fw-normal ms-1">°C</span></div>
                       </div>
                     </div>
                   </div>
@@ -173,19 +173,16 @@
                       </div>
                       <div>
                         <small class="text-uppercase fw-semibold d-block text-muted font-mono" style="font-size: 0.65rem;">Umidade do Ar</small>
-                        <div class="metric-val fs-4 fs-lg-3 lh-1 fw-bold text-dark">68<span class="fs-6 fw-normal ms-1">%</span></div>
+                        <div class="metric-val fs-4 fs-lg-3 lh-1 fw-bold text-dark"><span id="umidAtual">--</span><span class="fs-6 fw-normal ms-1">%</span></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
                 <div class="d-flex align-items-center justify-content-between pt-2 mt-2 mt-lg-3 border-top border-teal-subtle font-mono" style="font-size: 0.75rem">
-                  <span class="d-flex align-items-center gap-1 fw-medium text-success">
-                    <span class="material-symbols-outlined fs-6">check_circle</span>
-                    <span class="d-none d-lg-inline">Condição ideal de fermentação</span>
-                    <span class="d-lg-none">Condição ideal</span>
-                  </span>
-                  <span class="text-muted">Curitiba - PR</span>
+                  <span id="climaStatus" class="fw-medium">Consultando...</span>
+                  <label class="visually-hidden" for="selectCidade">Cidade</label>
+                  <select id="selectCidade" class="form-select form-select-sm font-mono w-auto" style="font-size: 0.75rem"></select>
                 </div>
               </section>
             </div>
@@ -201,7 +198,7 @@
                     </div>
                     <div>
                       <div class="d-flex align-items-baseline gap-1">
-                        <span class="font-mono fs-2 fs-lg-1 fw-bold lh-1" style="color: var(--pl-brown-900)">28</span>
+                        <span class="font-mono fs-2 fs-lg-1 fw-bold lh-1" style="color: var(--pl-brown-900)" id="totalExp">--</span>
                         <small class="text-muted font-mono d-lg-none">lotes</small>
                       </div>
                       <small class="text-muted d-block mt-1 font-mono" style="font-size: 0.7rem">Registradas em livro</small>
@@ -219,15 +216,15 @@
                     </div>
                     <div>
                       <div class="d-flex align-items-baseline gap-1">
-                        <span class="font-mono fs-2 fs-lg-1 fw-bold lh-1" style="color: var(--pl-brown-900)">4.8</span>
+                        <span class="font-mono fs-2 fs-lg-1 fw-bold lh-1" style="color: var(--pl-brown-900)" id="notaMedia">--</span>
                         <small class="text-muted font-mono">/ 5.0</small>
                       </div>
                       <small class="text-muted d-block mt-1 font-mono" style="font-size: 0.7rem">Avaliação sensorial</small>
                     </div>
                     <div class="d-none d-lg-flex justify-content-between font-mono mt-3" style="font-size: 0.7rem; color: var(--pl-brown-900)">
-                      <span>Miolo: <strong>4.9</strong></span>
-                      <span>Crosta: <strong>4.7</strong></span>
-                      <span>Alvéolos: <strong>4.8</strong></span>
+                      <span>Miolo: <strong id="mediaMiolo">--</strong></span>
+                      <span>Crosta: <strong id="mediaCrosta">--</strong></span>
+                      <span>Favoritos: <strong id="totalFavoritos">--</strong></span>
                     </div>
                   </div>
                 </div>
@@ -241,95 +238,15 @@
             <span>Registrar Nova Fornada</span>
           </a>
 
-          <!-- Favorito Recente -->
-          <section aria-labelledby="fav-heading" class="mt-2 mt-lg-4">
-            <div class="d-flex justify-content-between align-items-center mb-2 mb-lg-3">
-              <h2 id="fav-heading" class="font-heading fs-6 fs-lg-4 fw-bold m-0" style="color: var(--pl-brown-900)">Favorito Recente</h2>
-              <span class="pl-badge pl-badge-amber font-mono bg-warning bg-opacity-25 text-dark rounded px-2 py-1" style="font-size: 0.65rem">Destaque</span>
-            </div>
-
-            <div class="pl-card pl-card-hover p-3 p-lg-4 bg-white border rounded shadow-sm position-relative">
-              <div class="row g-3 g-lg-4 align-items-center">
-                <div class="col-12 col-lg-8">
-                  <div class="d-flex justify-content-between align-items-start d-lg-flex align-items-lg-center gap-lg-2 mb-lg-2">
-                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                      <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Sourdough</span>
-                      <span class="d-none d-lg-flex text-danger align-items-center gap-1 font-mono" style="font-size: 0.75rem">
-                        <span class="material-symbols-outlined fs-6 fill-1">favorite</span> Favorito
-                      </span>
-                      <span class="d-none d-lg-block text-muted font-mono" style="font-size: 0.75rem">Lote #028 &bull; 25/08/2026</span>
-                    </div>
-                    <span class="d-lg-none material-symbols-outlined text-danger fill-1 fs-5">favorite</span>
-                  </div>
-
-                  <h3 class="font-heading fs-5 display-6-lg fw-bold mt-2 mt-lg-0 mb-1 mb-lg-2">
-                    <a href="detalhes-experimento.html" class="text-decoration-none" style="color: var(--pl-brown-900)">Sourdough Rústico 78%</a>
-                  </h3>
-                  
-                  <small class="text-muted d-block d-lg-none mt-1 font-inter">Farinha Anaconda T1 + Integral</small>
-                  <p class="text-muted mb-3 d-none d-lg-block font-inter" style="font-size: 0.95rem">
-                    Farinha Anaconda Tipo 1 + 20% Trigo Integral Moagem em Pedra. Autólise prolongada de 45 minutos e fermentação a frio por 14 horas em banneton oval.
-                  </p>
-
-                  <!-- Grade de Parâmetros -->
-                  <div class="row g-2 mt-2 pt-2 border-top d-lg-none">
-                    <div class="col-6 font-mono" style="font-size: 0.8rem">
-                      <span class="text-muted d-block" style="font-size: 0.7rem">Hidratação</span>
-                      <span class="fw-bold" style="color: var(--pl-brown-700)">78%</span>
-                    </div>
-                    <div class="col-6 font-mono" style="font-size: 0.8rem">
-                      <span class="text-muted d-block" style="font-size: 0.7rem">Fermentação</span>
-                      <span class="fw-bold" style="color: var(--pl-brown-700)">18h</span>
-                    </div>
-                  </div>
-
-                  <div class="d-none d-lg-flex flex-wrap gap-3 font-mono text-muted mb-3" style="font-size: 0.85rem">
-                    <div class="bg-light px-3 py-2 rounded border">
-                      <span class="d-block text-muted" style="font-size: 0.7rem">Hidratação</span>
-                      <strong class="fs-5" style="color: var(--pl-brown-700)">78%</strong>
-                    </div>
-                    <div class="bg-light px-3 py-2 rounded border">
-                      <span class="d-block text-muted" style="font-size: 0.7rem">Fermentação Total</span>
-                      <strong class="fs-5" style="color: var(--pl-brown-700)">18h</strong>
-                    </div>
-                    <div class="bg-light px-3 py-2 rounded border">
-                      <span class="d-block text-muted" style="font-size: 0.7rem">Clima Registrado</span>
-                      <strong class="fs-5 text-teal" style="color: var(--pl-teal-800)">19.5°C &bull; 82%</strong>
-                    </div>
-                  </div>
-
-                  <!-- Clima & Avaliação -->
-                  <div class="d-flex justify-content-between align-items-center mt-3 pt-2 border-top">
-                    <div class="d-lg-none pl-badge pl-badge-teal font-mono bg-info bg-opacity-10 text-info rounded px-2 py-1">
-                      <span class="material-symbols-outlined fs-6 align-middle">thermostat</span> 19.5°C
-                    </div>
-                    <div class="d-flex align-items-center gap-1 d-lg-gap-4 w-100 d-lg-flex">
-                      <div class="d-flex align-items-center gap-1">
-                        <span class="material-symbols-outlined text-warning fill-1 fs-6 fs-lg-5">star</span>
-                        <span class="material-symbols-outlined text-warning fill-1 d-none d-lg-inline">star</span>
-                        <span class="material-symbols-outlined text-warning fill-1 d-none d-lg-inline">star</span>
-                        <span class="material-symbols-outlined text-warning fill-1 d-none d-lg-inline">star</span>
-                        <span class="material-symbols-outlined text-warning fill-1 d-none d-lg-inline">star</span>
-                        <span class="font-mono fw-bold ms-1" style="color: var(--pl-amber-700)">5.0</span>
-                        <span class="d-none d-lg-inline ms-1 fw-bold text-muted font-mono" style="font-size: 0.8rem">Geral</span>
-                      </div>
-                      <span class="d-none d-lg-inline text-muted font-mono ms-4" style="font-size: 0.8rem">Miolo: <strong>5.0</strong></span>
-                      <span class="d-none d-lg-inline text-muted font-mono ms-3" style="font-size: 0.8rem">Crosta: <strong>4.8</strong></span>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="d-none d-lg-block col-lg-4 text-center text-lg-end">
-                  <div class="p-3 bg-light rounded border mb-3 d-inline-block w-100 text-center">
-                    <span class="material-symbols-outlined fs-1 text-muted">bakery_dining</span>
-                    <div class="font-mono text-muted small mt-2">Salto de Forno Impecável &bull; Alveolagem Aberta</div>
-                  </div>
-                  <a href="detalhes-experimento.html" class="btn btn-pl-primary w-100 py-3 d-flex align-items-center justify-content-center gap-2 text-white rounded font-heading" style="background: var(--pl-brown-700);">
-                    <span>Ver Ficha Técnica</span>
-                    <span class="material-symbols-outlined fs-5">arrow_forward</span>
-                  </a>
-                </div>
-              </div>
+          <!-- Destaque com imagem responsiva (WebP + srcset) -->
+          <section class="pl-hero mt-2 mt-lg-4" aria-label="Destaque">
+            <picture>
+              <source type="image/webp" srcset="assets/img/pao-hero-480.webp 480w, assets/img/pao-hero-960.webp 960w, assets/img/pao-hero-1600.webp 1600w" sizes="(min-width: 992px) 70vw, 100vw" />
+              <img src="assets/img/pao-hero-960.jpg" alt="Pão de fermentação natural sobre a bancada" loading="lazy" width="960" height="400" />
+            </picture>
+            <div class="pl-hero-texto">
+              <h2 class="font-heading fw-bold m-0">Cada fornada é um experimento</h2>
+              <p class="m-0 font-mono">Registre, compare e aprenda com o clima da sua bancada.</p>
             </div>
           </section>
 
@@ -343,96 +260,8 @@
               </a>
             </div>
 
-            <div class="row g-2 g-lg-4">
-              <!-- Card 1 -->
-              <div class="col-12 col-lg-4">
-                <article class="pl-card pl-card-hover p-3 p-lg-4 h-100 bg-white border rounded shadow-sm d-flex flex-column justify-content-between">
-                  <div>
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                      <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Baguete</span>
-                      <div class="d-flex align-items-center gap-1 bg-light px-2 py-1 rounded border">
-                        <span class="material-symbols-outlined text-warning fill-1" style="font-size: 0.9rem">star</span>
-                        <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">4.8</span>
-                      </div>
-                    </div>
-                    <h3 class="font-heading fs-6 fs-lg-5 fw-bold mt-1 mb-0 mb-lg-1">
-                      <a href="detalhes-experimento.html" class="text-decoration-none" style="color: var(--pl-brown-900)">Baguete Traditionnelle</a>
-                    </h3>
-                    <small class="text-muted d-block mt-1 font-mono mb-lg-3">Farinha T65 Francesa</small>
-                  </div>
-                  <div>
-                    <div class="d-flex justify-content-between font-mono mt-2 mt-lg-0 py-2 border-top text-muted" style="font-size: 0.75rem">
-                      <span>Hidratação: <strong style="color: var(--pl-brown-900)">72%</strong></span>
-                      <span>Tempo: <strong style="color: var(--pl-brown-900)">14h</strong></span>
-                      <span class="d-none d-lg-inline">Clima: <strong style="color: var(--pl-teal-800)">21°C</strong></span>
-                    </div>
-                    <a href="detalhes-experimento.html" class="d-none d-lg-flex btn btn-sm btn-outline-secondary w-100 mt-3 align-items-center justify-content-center gap-1">
-                      <span>Inspecionar</span>
-                      <span class="material-symbols-outlined fs-6">arrow_forward</span>
-                    </a>
-                  </div>
-                </article>
-              </div>
-
-              <!-- Card 2 -->
-              <div class="col-12 col-lg-4">
-                <article class="pl-card pl-card-hover p-3 p-lg-4 h-100 bg-white border rounded shadow-sm d-flex flex-column justify-content-between">
-                  <div>
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                      <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Focaccia</span>
-                      <div class="d-flex align-items-center gap-1 bg-light px-2 py-1 rounded border">
-                        <span class="material-symbols-outlined text-warning fill-1" style="font-size: 0.9rem">star</span>
-                        <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">4.7</span>
-                      </div>
-                    </div>
-                    <h3 class="font-heading fs-6 fs-lg-5 fw-bold mt-1 mb-0 mb-lg-1">
-                      <a href="detalhes-experimento.html" class="text-decoration-none" style="color: var(--pl-brown-900)">Focaccia Alta com Alecrim</a>
-                    </h3>
-                    <small class="text-muted d-block mt-1 font-mono mb-lg-3">Farinha Molino Grassi 00</small>
-                  </div>
-                  <div>
-                    <div class="d-flex justify-content-between font-mono mt-2 mt-lg-0 py-2 border-top text-muted" style="font-size: 0.75rem">
-                      <span>Hidratação: <strong style="color: var(--pl-brown-900)">82%</strong></span>
-                      <span>Tempo: <strong style="color: var(--pl-brown-900)">24h</strong></span>
-                      <span class="d-none d-lg-inline">Clima: <strong style="color: var(--pl-teal-800)">24°C</strong></span>
-                    </div>
-                    <a href="detalhes-experimento.html" class="d-none d-lg-flex btn btn-sm btn-outline-secondary w-100 mt-3 align-items-center justify-content-center gap-1">
-                      <span>Inspecionar</span>
-                      <span class="material-symbols-outlined fs-6">arrow_forward</span>
-                    </a>
-                  </div>
-                </article>
-              </div>
-
-              <!-- Card 3 -->
-              <div class="col-12 col-lg-4">
-                <article class="pl-card pl-card-hover p-3 p-lg-4 h-100 bg-white border rounded shadow-sm d-flex flex-column justify-content-between">
-                  <div>
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                      <span class="pl-badge pl-badge-category font-mono bg-light border rounded px-2 py-1" style="font-size: 0.7rem">Ciabatta</span>
-                      <div class="d-flex align-items-center gap-1 bg-light px-2 py-1 rounded border">
-                        <span class="material-symbols-outlined text-warning fill-1" style="font-size: 0.9rem">star</span>
-                        <span class="font-mono fw-bold" style="font-size: 0.8rem; color: var(--pl-amber-700)">4.5</span>
-                      </div>
-                    </div>
-                    <h3 class="font-heading fs-6 fs-lg-5 fw-bold mt-1 mb-0 mb-lg-1">
-                      <a href="detalhes-experimento.html" class="text-decoration-none" style="color: var(--pl-brown-900)">Ciabatta Rústica Polvilhada</a>
-                    </h3>
-                    <small class="text-muted d-block mt-1 font-mono mb-lg-3">Blend Orgânico de Moagem Fina</small>
-                  </div>
-                  <div>
-                    <div class="d-flex justify-content-between font-mono mt-2 mt-lg-0 py-2 border-top text-muted" style="font-size: 0.75rem">
-                      <span>Hidratação: <strong style="color: var(--pl-brown-900)">85%</strong></span>
-                      <span>Tempo: <strong style="color: var(--pl-brown-900)">16h</strong></span>
-                      <span class="d-none d-lg-inline">Clima: <strong style="color: var(--pl-teal-800)">23°C</strong></span>
-                    </div>
-                    <a href="detalhes-experimento.html" class="d-none d-lg-flex btn btn-sm btn-outline-secondary w-100 mt-3 align-items-center justify-content-center gap-1">
-                      <span>Inspecionar</span>
-                      <span class="material-symbols-outlined fs-6">arrow_forward</span>
-                    </a>
-                  </div>
-                </article>
-              </div>
+            <div class="row g-2 g-lg-4" id="recentesContainer">
+              <div class="col-12 text-muted font-mono"><span class="spinner-border spinner-border-sm"></span> Carregando...</div>
             </div>
           </section>
         </main>
@@ -462,7 +291,10 @@
       </div>
     </div>
 
-    <!-- Bootstrap 5.3 Bundle JS Local -->
-    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Dependências via CDN + scripts da página -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script type="module" src="js/pages/painel.js"></script>
   </body>
 </html>

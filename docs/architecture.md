@@ -143,3 +143,26 @@ Todas as 8 telas compartilham o mesmo componente visual de "card de
 experimento" (badge de categoria, nome, farinha, hidratação, câmara/clima,
 nota em estrelas, tempo de fermentação) — não há variações de layout desse
 componente entre telas.
+
+## 6. Organização do Código (Entrega 3)
+
+```
+pao-lab/
+├── index.html / painel.html     # Painel (clima + métricas + recentes)
+├── laboratorio.html             # Listagem com busca, filtros, favoritos e exclusão
+├── novo-experimento.html        # Formulário de cadastro/edição (?id=)
+├── detalhes-experimento.html    # Ficha técnica (?id=)
+├── db.json                      # Banco do JSON Server (experimentos + farinhas)
+├── scss/                        # main.scss (variáveis, mixins, função rem) + _base.scss
+├── css/custom.css               # CSS compilado pelo Sass
+├── assets/img/                  # Imagens WebP (srcset) + fallback JPG
+└── js/
+    ├── api.js                   # fetch para o JSON Server (+ fallback localStorage)
+    ├── clima.js                 # Open-Meteo + cidade salva no localStorage
+    ├── ui.js                    # componentes (card, toast, modal) com jQuery
+    └── pages/                   # um módulo por página
+```
+
+- **Modo JSON Server:** quando a página roda em `localhost`/`127.0.0.1`, todas as operações vão para `http://localhost:3000`.
+- **Modo GitHub Pages:** fora do localhost (ou se o JSON Server estiver desligado), `api.js` carrega o `db.json` publicado e persiste as alterações no `localStorage` (`paolab:db`).
+- **Web Storage:** `paolab:cidade` (localStorage, cidade do clima), `paolab:db` (localStorage, banco local) e `paolab:filtros` (sessionStorage, filtros do Laboratório).

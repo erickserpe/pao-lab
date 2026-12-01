@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Pão Lab - Novo Experimento</title>
-    <!-- Bootstrap 5.3 Local -->
-    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap 5.3 via CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
     <!-- Pão Lab Custom Styles & Tokens -->
     <link rel="stylesheet" href="css/custom.css" />
     
@@ -93,14 +93,12 @@
               <span class="material-symbols-outlined fs-5">arrow_back</span>
             </a>
             <div>
-              <span class="font-heading fw-bold fs-6 d-block lh-1" style="color: var(--pl-brown-900)">Novo Experimento</span>
+              <span class="font-heading fw-bold fs-6 d-block lh-1" style="color: var(--pl-brown-900)" ><span class="titulo-form">Novo Experimento</span></span>
               <small class="font-mono text-muted" style="font-size: 0.65rem">Ficha Cadastral</small>
             </div>
           </div>
           <div class="d-flex align-items-center gap-2">
-            <a href="sucesso-salvar.html" class="btn btn-sm btn-pl-primary py-1 px-3 font-mono text-white rounded" style="font-size: 0.75rem; background: var(--pl-brown-700);">
-              Salvar
-            </a>
+            <button type="submit" form="formExperimento" class="btn btn-sm btn-pl-primary py-1 px-3 font-mono" style="font-size: 0.75rem">Salvar</button>
           </div>
         </header>
 
@@ -112,323 +110,197 @@
             <span class="fw-semibold font-heading" style="font-size: 0.85rem; color: var(--pl-brown-900)">Nova Batelada</span>
           </div>
           <div class="d-flex align-items-center gap-3">
-            <a href="aviso-clima-indisponivel.html" class="btn btn-sm btn-outline-warning font-mono d-flex align-items-center gap-1 py-1 px-2" style="font-size: 0.75rem">
-              <span class="material-symbols-outlined fs-6">cloud_off</span> Simular Falha de Clima
-            </a>
+
           </div>
         </header>
 
         <!-- CONTEÚDO PRINCIPAL -->
         <main class="flex-grow-1 p-3 p-lg-4 px-lg-5 pb-5">
-          
-          <!-- Sensor Climático Mobile -->
-          <section class="d-lg-none pl-climate-module p-2 px-3 mb-3 d-flex align-items-center justify-content-between bg-white border rounded shadow-sm">
-            <div class="d-flex align-items-center gap-2">
-              <span class="material-symbols-outlined fs-5 text-teal">thermostat</span>
-              <div>
-                <span class="font-mono fw-bold d-block" style="font-size: 0.75rem; color: var(--pl-teal-800)">Clima da Bancada: 24.5°C &bull; 68% UR</span>
-                <small class="text-muted font-mono" style="font-size: 0.65rem">Open-Meteo &bull; Curitiba, PR</small>
+
+          <!-- Clima atual (Open-Meteo) -->
+          <section id="climaSecao" class="pl-climate-module p-3 mb-3 mb-lg-4 bg-white border rounded shadow-sm" aria-label="Clima da bancada">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="d-flex align-items-center gap-2">
+                <span class="material-symbols-outlined fs-4 text-teal">thermostat</span>
+                <div>
+                  <span class="font-mono fw-bold text-uppercase d-block" style="font-size: 0.75rem; color: var(--pl-teal-800)">Clima da Bancada</span>
+                  <small class="text-muted font-mono" style="font-size: 0.7rem">Open-Meteo &bull; <span id="climaCidade">--</span> (altere a cidade no Painel)</small>
+                </div>
+              </div>
+              <div id="climaCarregando" class="font-mono small text-muted"><span class="spinner-border spinner-border-sm"></span> Consultando...</div>
+              <div id="climaOk" class="d-none font-mono fw-bold" style="color: var(--pl-teal-800)">
+                <span id="climaTemp">--</span>°C &bull; <span id="climaUmid">--</span>% UR
+                <button type="button" id="btnSimularFalha" class="btn btn-sm btn-outline-warning py-0 px-2 ms-2 font-mono" style="font-size: 0.7rem">Simular falha</button>
               </div>
             </div>
-            <a href="aviso-clima-indisponivel.html" class="btn btn-sm btn-outline-teal py-0 px-2 font-mono" style="font-size: 0.65rem; border: 1px dashed var(--pl-teal-800); color: var(--pl-teal-800);">
-              Simular Falha
-            </a>
+
+            <!-- Estado de erro (API indisponível) -->
+            <div id="climaErro" class="d-none alert alert-warning mt-3 mb-0 font-mono small" role="alert">
+              <strong>Clima indisponível.</strong> Não foi possível consultar a Open-Meteo. Você pode salvar mesmo assim, tentar de novo ou informar manualmente.
+              <div class="d-flex gap-2 mt-2">
+                <button type="button" id="btnTentarClima" class="btn btn-sm btn-outline-secondary">Tentar novamente</button>
+                <button type="button" id="btnClimaManual" class="btn btn-sm btn-outline-secondary">Informar manualmente</button>
+              </div>
+              <div id="climaManual" class="row g-2 mt-1 d-none">
+                <div class="col-6">
+                  <label for="tempManual" class="form-label mb-0">Temperatura (°C)</label>
+                  <input type="text" form="formExperimento" class="form-control form-control-sm font-mono" id="tempManual" placeholder="Ex: 22.5" inputmode="decimal" />
+                  <div class="invalid-feedback">Temperatura inválida (ex: 22.5).</div>
+                </div>
+                <div class="col-6">
+                  <label for="umidManual" class="form-label mb-0">Umidade (%)</label>
+                  <input type="number" form="formExperimento" class="form-control form-control-sm font-mono" id="umidManual" min="0" max="100" placeholder="Ex: 65" />
+                  <div class="invalid-feedback">Informe de 0 a 100.</div>
+                </div>
+              </div>
+            </div>
           </section>
 
-          <!-- Formulário Completo -->
-          <form action="sucesso-salvar.html" method="GET" class="d-flex flex-column gap-3 gap-lg-4">
-            
-            <!-- Header Desktop -->
-            <div class="d-none d-lg-flex justify-content-between align-items-end mb-2">
+          <!-- Formulário -->
+          <form id="formExperimento" class="d-flex flex-column gap-3 gap-lg-4 needs-validation" novalidate>
+
+            <div class="d-flex justify-content-between align-items-end">
               <div>
-                <span class="pl-badge pl-badge-category font-mono mb-2 bg-light text-dark rounded px-2 py-1 border">Formulário Técnico &bull; Ficha #029</span>
-                <h1 class="font-heading display-6 fw-bold m-0" style="color: var(--pl-brown-900)">Novo Experimento</h1>
-                <p class="text-muted m-0 mt-1 font-inter">Registre as proporções do padeiro, variáveis de fermentação e avaliação de prova sensorial.</p>
-              </div>
-              <div class="d-flex gap-2">
-                <a href="laboratorio.html" class="btn btn-pl-secondary border rounded text-dark font-heading">Cancelar</a>
-                <button type="submit" class="btn btn-pl-primary d-flex align-items-center gap-2 shadow-sm text-white rounded font-heading" style="background: var(--pl-brown-700);">
-                  <span class="material-symbols-outlined fs-5">save</span>
-                  <span>Salvar Fornada</span>
-                </button>
+                <h1 class="font-heading pl-titulo-pagina fw-bold m-0 titulo-form" style="color: var(--pl-brown-900)">Novo Experimento</h1>
+                <p class="text-muted m-0 mt-1 d-none d-lg-block">Campos com * são obrigatórios.</p>
               </div>
             </div>
 
-            <!-- Split Workbench -->
             <div class="row g-3 g-lg-4">
-              <!-- Coluna Esquerda: Identificação & Parâmetros -->
+              <!-- Coluna Esquerda -->
               <div class="col-12 col-lg-7 d-flex flex-column gap-3 gap-lg-4">
-                
-                <!-- Identificação do Pão -->
-                <div class="pl-card p-3 p-lg-4 bg-white border rounded shadow-sm">
-                  <div class="d-flex align-items-center gap-1 gap-lg-2 mb-2 mb-lg-3 pb-1 pb-lg-2 border-bottom">
-                    <span class="material-symbols-outlined fs-6 fs-lg-5 text-primary" style="color: var(--pl-brown-700)!important;">badge</span>
-                    <h2 class="font-heading fs-6 fs-lg-5 fw-bold m-0" style="color: var(--pl-brown-900)">
-                      <span class="d-lg-none">1. </span>Identificação do Pão
-                    </h2>
-                  </div>
 
-                  <div class="mb-3">
-                    <label for="nomeExp" class="form-label font-inter fw-medium">Nome da Batelada *</label>
-                    <input type="text" class="form-control" id="nomeExp" name="nome" placeholder="Ex: Sourdough Rústico Especial" required value="Sourdough Campagne Especial">
-                    <small class="d-none d-lg-block text-muted font-mono mt-1" style="font-size: 0.75rem">Identificação clara para o arquivo técnico do laboratório.</small>
-                  </div>
-
-                  <div>
-                    <label class="form-label d-block font-inter fw-medium">Categoria da Massa *</label>
-                    <div class="d-flex flex-wrap gap-1 gap-lg-2">
-                      <input type="radio" class="btn-check" name="categoria" id="cat-sourdough" autocomplete="off" checked>
-                      <label class="btn btn-sm d-lg-none btn-outline-secondary font-mono py-1 px-2" style="font-size: 0.75rem" for="cat-sourdough">Sourdough</label>
-                      <label class="btn d-none d-lg-inline-block btn-outline-secondary font-mono px-3 py-1" for="cat-sourdough">Sourdough</label>
-
-                      <input type="radio" class="btn-check" name="categoria" id="cat-baguete" autocomplete="off">
-                      <label class="btn btn-sm d-lg-none btn-outline-secondary font-mono py-1 px-2" style="font-size: 0.75rem" for="cat-baguete">Baguete</label>
-                      <label class="btn d-none d-lg-inline-block btn-outline-secondary font-mono px-3 py-1" for="cat-baguete">Baguete</label>
-
-                      <input type="radio" class="btn-check" name="categoria" id="cat-ciabatta" autocomplete="off">
-                      <label class="btn btn-sm d-lg-none btn-outline-secondary font-mono py-1 px-2" style="font-size: 0.75rem" for="cat-ciabatta">Ciabatta</label>
-                      <label class="btn d-none d-lg-inline-block btn-outline-secondary font-mono px-3 py-1" for="cat-ciabatta">Ciabatta</label>
-
-                      <input type="radio" class="btn-check" name="categoria" id="cat-focaccia" autocomplete="off">
-                      <label class="btn btn-sm d-lg-none btn-outline-secondary font-mono py-1 px-2" style="font-size: 0.75rem" for="cat-focaccia">Focaccia</label>
-                      <label class="btn d-none d-lg-inline-block btn-outline-secondary font-mono px-3 py-1" for="cat-focaccia">Focaccia</label>
-
-                      <input type="radio" class="btn-check" name="categoria" id="cat-centeio" autocomplete="off">
-                      <label class="btn btn-sm d-lg-none btn-outline-secondary font-mono py-1 px-2" style="font-size: 0.75rem" for="cat-centeio">Centeio</label>
-                      <label class="btn d-none d-lg-inline-block btn-outline-secondary font-mono px-3 py-1" for="cat-centeio">Pão de Centeio</label>
-                      
-                      <input type="radio" class="btn-check" name="categoria" id="cat-outro" autocomplete="off">
-                      <label class="btn d-none d-lg-inline-block btn-outline-secondary font-mono px-3 py-1" for="cat-outro">Outro</label>
+                <div class="card pl-card shadow-sm">
+                  <div class="card-body p-3 p-lg-4">
+                    <h2 class="font-heading fs-5 fw-bold mb-3 pb-2 border-bottom">1. Identificação do Pão</h2>
+                    <div class="row g-3">
+                      <div class="col-12 col-md-8">
+                        <label for="nomeExp" class="form-label fw-medium">Nome da Batelada *</label>
+                        <input type="text" class="form-control" id="nomeExp" name="nome" placeholder="Ex: Sourdough Rústico Especial" required minlength="3" maxlength="60" />
+                        <div class="invalid-feedback">Informe o nome (3 a 60 caracteres).</div>
+                      </div>
+                      <div class="col-12 col-md-4">
+                        <label for="dataExp" class="form-label fw-medium">Data *</label>
+                        <input type="text" class="form-control font-mono" id="dataExp" name="data" placeholder="dd/mm/aaaa" required inputmode="numeric" />
+                        <div class="invalid-feedback">Data inválida (dd/mm/aaaa).</div>
+                      </div>
+                      <div class="col-12">
+                        <span class="form-label d-block fw-medium">Categoria da Massa *</span>
+                        <div class="d-flex flex-wrap gap-2">
+                          <input type="radio" class="btn-check" name="categoria" id="cat-sourdough" value="Sourdough" required checked />
+                          <label class="btn btn-sm btn-outline-secondary font-mono" for="cat-sourdough">Sourdough</label>
+                          <input type="radio" class="btn-check" name="categoria" id="cat-baguete" value="Baguete" />
+                          <label class="btn btn-sm btn-outline-secondary font-mono" for="cat-baguete">Baguete</label>
+                          <input type="radio" class="btn-check" name="categoria" id="cat-ciabatta" value="Ciabatta" />
+                          <label class="btn btn-sm btn-outline-secondary font-mono" for="cat-ciabatta">Ciabatta</label>
+                          <input type="radio" class="btn-check" name="categoria" id="cat-focaccia" value="Focaccia" />
+                          <label class="btn btn-sm btn-outline-secondary font-mono" for="cat-focaccia">Focaccia</label>
+                          <input type="radio" class="btn-check" name="categoria" id="cat-centeio" value="Centeio" />
+                          <label class="btn btn-sm btn-outline-secondary font-mono" for="cat-centeio">Centeio</label>
+                          <input type="radio" class="btn-check" name="categoria" id="cat-outro" value="Outro" />
+                          <label class="btn btn-sm btn-outline-secondary font-mono" for="cat-outro">Outro</label>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Parâmetros & Formulação -->
-                <div class="pl-card p-3 p-lg-4 bg-white border rounded shadow-sm">
-                  <div class="d-flex align-items-center gap-1 gap-lg-2 mb-2 mb-lg-3 pb-1 pb-lg-2 border-bottom">
-                    <span class="material-symbols-outlined fs-6 fs-lg-5 text-primary" style="color: var(--pl-brown-700)!important;">tune</span>
-                    <h2 class="font-heading fs-6 fs-lg-5 fw-bold m-0" style="color: var(--pl-brown-900)">
-                      <span class="d-lg-none">2. </span>Parâmetros & Formulação
-                    </h2>
-                  </div>
-
-                  <div class="mb-3">
-                    <label for="farinhaBase" class="form-label font-inter fw-medium">Farinha Principal Base *</label>
-                    <select class="form-select font-mono" id="farinhaBase" name="farinha" required>
-                      <option value="1" selected>Farinha Anaconda Tipo 1 (12.5% prot)</option>
-                      <option value="2">Farinha Francesa T65 (11.8% prot)</option>
-                      <option value="3">Trigo Integral Orgânico em Pedra</option>
-                      <option value="4">Farinha Italiana Molino Grassi 00</option>
-                      <option value="5">Manitoba Força W380 (14.5% prot)</option>
-                      <option class="d-none d-lg-block" value="6">Farinha de Centeio Integral Tipo 2</option>
-                    </select>
-                  </div>
-
-                  <div class="row g-2 g-lg-3 mb-3">
-                    <div class="col-6">
-                      <label for="farinhaG" class="form-label font-inter fw-medium"><span class="d-none d-lg-inline">Quantidade de </span>Farinha (g) *</label>
-                      <div class="input-group">
-                        <input type="number" class="form-control font-mono" id="farinhaG" name="farinha_g" value="500" min="100" max="10000" required>
-                        <span class="input-group-text font-mono text-muted" style="font-size: 0.8rem">
-                          <span class="d-lg-none">g</span>
-                          <span class="d-none d-lg-inline">gramas (100%)</span>
-                        </span>
+                <div class="card pl-card shadow-sm">
+                  <div class="card-body p-3 p-lg-4">
+                    <h2 class="font-heading fs-5 fw-bold mb-3 pb-2 border-bottom">2. Parâmetros &amp; Formulação</h2>
+                    <div class="mb-3">
+                      <label for="farinhaBase" class="form-label fw-medium">Farinha Principal *</label>
+                      <select class="form-select font-mono" id="farinhaBase" name="farinhaId" required>
+                        <option value="">Carregando...</option>
+                      </select>
+                      <div class="invalid-feedback">Selecione a farinha.</div>
+                    </div>
+                    <div class="row g-2 g-lg-3 mb-3">
+                      <div class="col-6">
+                        <label for="farinhaG" class="form-label fw-medium">Farinha (g) *</label>
+                        <div class="input-group has-validation">
+                          <input type="number" class="form-control font-mono" id="farinhaG" name="farinha_g" value="500" min="100" max="10000" required />
+                          <span class="input-group-text font-mono">g</span>
+                          <div class="invalid-feedback">Entre 100 e 10000 g.</div>
+                        </div>
+                      </div>
+                      <div class="col-6">
+                        <label for="fermentacaoH" class="form-label fw-medium">Fermentação *</label>
+                        <div class="input-group has-validation">
+                          <input type="number" class="form-control font-mono" id="fermentacaoH" name="fermentacao_horas" value="18" min="1" max="96" required />
+                          <span class="input-group-text font-mono">h</span>
+                          <div class="invalid-feedback">Entre 1 e 96 horas.</div>
+                        </div>
                       </div>
                     </div>
-                    <div class="col-6">
-                      <label for="fermentacaoH" class="form-label font-inter fw-medium"><span class="d-none d-lg-inline">Tempo Total de </span>Fermentação *</label>
-                      <div class="input-group">
-                        <input type="number" class="form-control font-mono" id="fermentacaoH" name="fermentacao_horas" value="18" min="1" max="96" required>
-                        <span class="input-group-text font-mono text-muted" style="font-size: 0.8rem">
-                          <span class="d-lg-none">h</span>
-                          <span class="d-none d-lg-inline">horas</span>
-                        </span>
+                    <div class="mb-3 p-lg-3 rounded-3 bg-light">
+                      <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label for="hidratacaoRange" class="form-label m-0 fw-medium">Hidratação (Baker's %)</label>
+                        <span class="badge bg-warning bg-opacity-25 text-dark font-mono fs-6" id="hidratacaoVal">75%</span>
+                      </div>
+                      <input type="range" class="form-range" id="hidratacaoRange" name="hidratacao_pct" min="55" max="95" value="75" />
+                      <div class="d-flex justify-content-between font-mono text-muted" style="font-size: 0.65rem">
+                        <span>55% (Firme)</span><span>75% (Equilibrado)</span><span>95% (Alta)</span>
                       </div>
                     </div>
-                  </div>
-
-                  <!-- Slider de Hidratação do Padeiro -->
-                  <div class="mb-3 mb-lg-4 p-lg-3 rounded-3 bg-lg-light border-lg">
-                    <div class="d-flex justify-content-between align-items-center mb-1 mb-lg-2">
-                      <div>
-                        <label for="hidratacaoRange" class="form-label m-0 fw-medium fw-lg-bold font-inter">Hidratação <span class="d-none d-lg-inline">do Padeiro (Baker's %)</span><span class="d-lg-none">Total do Padeiro</span></label>
-                        <small class="d-none d-lg-block text-muted font-mono" style="font-size: 0.75rem">Proporção de água em relação ao peso total de farinha.</small>
-                      </div>
-                      <span class="pl-badge pl-badge-amber font-mono fw-bold fs-lg-5 bg-warning bg-opacity-25 text-dark rounded px-2 py-1" id="hidratacaoVal">78%</span>
-                    </div>
-                    <input type="range" class="form-range" id="hidratacaoRange" name="hidratacao_pct" min="55" max="95" value="78" oninput="document.getElementById('hidratacaoVal').innerText = this.value + '%'">
-                    <div class="d-flex justify-content-between font-mono text-muted mt-lg-1" style="font-size: 0.65rem">
-                      <span class="d-lg-none">55% (Firme)</span>
-                      <span class="d-none d-lg-inline">55% (Pães densos/baguetes)</span>
-                      <span class="d-lg-none">75% (Equilibrado)</span>
-                      <span class="d-none d-lg-inline">75% (Sourdough padrão)</span>
-                      <span class="d-lg-none">95% (Alta)</span>
-                      <span class="d-none d-lg-inline">95% (Alta hidratação/Ciabatta)</span>
-                    </div>
-                  </div>
-
-                  <div class="row g-3">
-                    <div class="col-12 col-lg-6">
-                      <label for="levainPct" class="form-label font-inter fw-medium">Inóculo <span class="d-none d-lg-inline">de Fermento Mãe </span>/ Levain <span class="d-lg-none">(% do Padeiro)</span><span class="d-none d-lg-inline">(%)</span></label>
-                      <div class="input-group">
-                        <input type="number" class="form-control font-mono" id="levainPct" name="levain_pct" value="20" min="5" max="50">
-                        <span class="input-group-text font-mono text-muted" style="font-size: 0.8rem">% (100g)</span>
-                      </div>
-                    </div>
-                    <div class="d-none d-lg-block col-lg-6">
-                      <label for="salPct" class="form-label font-inter fw-medium">Sal Marinho (% do Padeiro)</label>
-                      <div class="input-group">
-                        <input type="number" class="form-control font-mono" id="salPct" name="sal_pct" value="2.0" step="0.1" min="1.0" max="3.5">
-                        <span class="input-group-text font-mono text-muted" style="font-size: 0.8rem">% (10g)</span>
-                      </div>
+                    <label for="levainPct" class="form-label fw-medium">Levain (% do padeiro) *</label>
+                    <div class="input-group has-validation">
+                      <input type="number" class="form-control font-mono" id="levainPct" name="levain_pct" value="20" min="0" max="50" required />
+                      <span class="input-group-text font-mono">%</span>
+                      <div class="invalid-feedback">Entre 0 e 50%.</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Coluna Direita: Clima, Avaliação & Notas -->
+              <!-- Coluna Direita -->
               <div class="col-12 col-lg-5 d-flex flex-column gap-3 gap-lg-4">
-                
-                <!-- Condições Ambientais (Desktop only, mobile version is at the top) -->
-                <div class="d-none d-lg-block pl-climate-module p-4 bg-white border rounded shadow-sm">
-                  <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-teal-subtle">
-                    <div class="d-flex align-items-center gap-2">
-                      <span class="material-symbols-outlined fs-5 text-teal">thermostat</span>
-                      <h2 class="font-mono fs-6 fw-bold text-uppercase m-0">Condições Ambientais</h2>
-                    </div>
-                    <span class="pl-badge bg-white font-mono shadow-sm border rounded px-2 py-1 d-flex align-items-center text-teal">
-                      <span class="spinner-grow spinner-grow-sm me-1" style="width: 6px; height: 6px;" role="status"></span>
-                      Tempo Real
-                    </span>
-                  </div>
-                  <div class="row g-2 mb-2 text-center">
-                    <div class="col-6">
-                      <div class="bg-light p-2 rounded border">
-                        <small class="text-uppercase text-muted font-mono" style="font-size: 0.7rem">Temperatura</small>
-                        <div class="metric-val fs-3 fw-bold">24.5<span class="fs-6 fw-normal">°C</span></div>
+                <div class="card pl-card shadow-sm">
+                  <div class="card-body p-3 p-lg-4">
+                    <h2 class="font-heading fs-5 fw-bold mb-3 pb-2 border-bottom">3. Avaliação Sensorial</h2>
+                    <div class="row g-2">
+                      <div class="col-4">
+                        <label for="notaGeral" class="form-label fw-medium small">Geral *</label>
+                        <select id="notaGeral" class="form-select font-mono" required>
+                          <option value="5">★ 5</option><option value="4">★ 4</option><option value="3">★ 3</option><option value="2">★ 2</option><option value="1">★ 1</option>
+                        </select>
                       </div>
-                    </div>
-                    <div class="col-6">
-                      <div class="bg-light p-2 rounded border">
-                        <small class="text-uppercase text-muted font-mono" style="font-size: 0.7rem">Umidade do Ar</small>
-                        <div class="metric-val fs-3 fw-bold">68<span class="fs-6 fw-normal">%</span></div>
+                      <div class="col-4">
+                        <label for="notaMiolo" class="form-label fw-medium small">Miolo *</label>
+                        <select id="notaMiolo" class="form-select font-mono" required>
+                          <option value="5">★ 5</option><option value="4">★ 4</option><option value="3">★ 3</option><option value="2">★ 2</option><option value="1">★ 1</option>
+                        </select>
+                      </div>
+                      <div class="col-4">
+                        <label for="notaCrosta" class="form-label fw-medium small">Crosta *</label>
+                        <select id="notaCrosta" class="form-select font-mono" required>
+                          <option value="5">★ 5</option><option value="4">★ 4</option><option value="3">★ 3</option><option value="2">★ 2</option><option value="1">★ 1</option>
+                        </select>
                       </div>
                     </div>
                   </div>
-                  <small class="text-muted d-block font-mono mt-2" style="font-size: 0.75rem">
-                    Dados capturados via Open-Meteo API para Curitiba - PR. Temperatura ideal para desenvolvimento de ácidos acético e lático.
-                  </small>
                 </div>
 
-                <!-- Avaliação Sensorial -->
-                <div class="pl-card p-3 p-lg-4 bg-white border rounded shadow-sm">
-                  <div class="d-flex align-items-center gap-1 gap-lg-2 mb-2 mb-lg-3 pb-1 pb-lg-2 border-bottom">
-                    <span class="material-symbols-outlined fs-6 fs-lg-5 text-warning" style="color: var(--pl-amber-500)!important;">award_star</span>
-                    <h2 class="font-heading fs-6 fs-lg-5 fw-bold m-0" style="color: var(--pl-brown-900)">
-                      <span class="d-lg-none">3. </span>Avaliação Sensorial
-                    </h2>
-                  </div>
-
-                  <!-- Nota Geral -->
-                  <div class="d-flex justify-content-between align-items-center mb-2 mb-lg-3 pb-1 pb-lg-0">
-                    <div>
-                      <span class="fw-semibold d-block font-inter" style="font-size: 0.85rem">Nota Geral <span class="d-none d-lg-inline">(Equilíbrio)</span></span>
-                      <small class="text-muted font-inter" style="font-size: 0.7rem">
-                        <span class="d-lg-none">Equilíbrio e sabor</span>
-                        <span class="d-none d-lg-inline">Aroma, textura e complexidade ácida</span>
-                      </small>
-                    </div>
-                    <div class="d-flex gap-1 text-warning">
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                    </div>
-                  </div>
-
-                  <!-- Miolo -->
-                  <div class="d-flex justify-content-between align-items-center mb-2 mb-lg-3 pb-1 pb-lg-0 border-top pt-2 pt-lg-3">
-                    <div>
-                      <span class="fw-semibold d-block font-inter" style="font-size: 0.85rem">Textura do Miolo</span>
-                      <small class="text-muted font-inter" style="font-size: 0.7rem">
-                        <span class="d-lg-none">Aeração e umidade</span>
-                        <span class="d-none d-lg-inline">Distribuição dos alvéolos e brilho</span>
-                      </small>
-                    </div>
-                    <div class="d-flex gap-1 text-warning">
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fs-5 text-muted">star</span>
-                    </div>
-                  </div>
-
-                  <!-- Crosta -->
-                  <div class="d-flex justify-content-between align-items-center border-top pt-2 pt-lg-3">
-                    <div>
-                      <span class="fw-semibold d-block font-inter" style="font-size: 0.85rem">
-                        <span class="d-lg-none">Aspecto da Crosta</span>
-                        <span class="d-none d-lg-inline">Aspecto &amp; Crosta</span>
-                      </span>
-                      <small class="text-muted font-inter" style="font-size: 0.7rem">
-                        <span class="d-lg-none">Crocância e cor</span>
-                        <span class="d-none d-lg-inline">Reação de Maillard e espessura</span>
-                      </small>
-                    </div>
-                    <div class="d-flex gap-1 text-warning">
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
-                      <span class="material-symbols-outlined pl-star fill-1 fs-5">star</span>
+                <div class="card pl-card shadow-sm">
+                  <div class="card-body p-3 p-lg-4">
+                    <h2 class="font-heading fs-5 fw-bold mb-3 pb-2 border-bottom">4. Notas de Bancada</h2>
+                    <label for="obs" class="form-label fw-medium">Observações</label>
+                    <textarea class="form-control font-mono" id="obs" name="observacoes" rows="4" maxlength="500" placeholder="Autólise, dobras, fermentação final, forno..."></textarea>
+                    <div class="form-text">Máximo de 500 caracteres.</div>
+                    <div class="form-check form-switch mt-3">
+                      <input class="form-check-input" type="checkbox" role="switch" id="switchFavorito" name="favorito" />
+                      <label class="form-check-label fw-semibold" for="switchFavorito">Marcar como favorito</label>
                     </div>
                   </div>
                 </div>
-
-                <!-- Notas de Bancada & Favorito -->
-                <div class="pl-card p-3 p-lg-4 bg-white border rounded shadow-sm">
-                  <div class="d-flex align-items-center gap-1 gap-lg-2 mb-2 mb-lg-3 pb-1 pb-lg-2 border-bottom">
-                    <span class="material-symbols-outlined fs-6 fs-lg-5 text-primary" style="color: var(--pl-brown-700)!important;">edit_note</span>
-                    <h2 class="font-heading fs-6 fs-lg-5 fw-bold m-0" style="color: var(--pl-brown-900)">
-                      <span class="d-lg-none">4. </span>Notas de Bancada
-                    </h2>
-                  </div>
-
-                  <div class="mb-3">
-                    <label for="obs" class="form-label font-inter fw-medium">
-                      <span class="d-lg-none">Diário do Processo</span>
-                      <span class="d-none d-lg-inline">Diário de Observações Técnicas</span>
-                    </label>
-                    <textarea class="form-control font-mono" id="obs" name="observacoes" rows="3" placeholder="Anotações sobre autólise, dobras, fermentação final e forno...">Autólise estendida de 45 minutos. 4 dobras a cada 30 min. Fermentação final a frio por 14h em banneton oval.</textarea>
-                  </div>
-
-                  <div class="form-check form-switch d-flex align-items-center justify-content-between p-0 pt-lg-2 border-top-lg">
-                    <label class="form-check-label fw-semibold font-inter" for="switchFavorito" style="font-size: 0.85rem">
-                      <span class="material-symbols-outlined fs-6 fs-lg-5 text-danger align-middle me-1">favorite</span>
-                      <span class="d-lg-none">Marcar como Favorito</span>
-                      <span class="d-none d-lg-inline">Salvar este ensaio como Favorito</span>
-                    </label>
-                    <input class="form-check-input ms-0" type="checkbox" role="switch" id="switchFavorito" name="favorito" checked style="width: 2.2rem; height: 1.2rem">
-                  </div>
-                </div>
-
               </div>
             </div>
 
-            <!-- Botões de Ação Mobile -->
-            <div class="d-flex d-lg-none gap-2 pt-2">
-              <a href="painel.html" class="btn btn-pl-secondary flex-grow-1 text-center border rounded font-heading">Cancelar</a>
-              <button type="submit" class="btn btn-pl-primary flex-grow-2 px-4 shadow text-white rounded font-heading" style="background: var(--pl-brown-700);">Salvar</button>
-            </div>
-            
-            <!-- Barra de Ação Flutuante Desktop -->
-            <div class="d-none d-lg-flex justify-content-end gap-3 pt-3 pb-4 border-top">
-              <a href="laboratorio.html" class="btn btn-pl-secondary px-4 py-2 border rounded font-heading">Cancelar Alterações</a>
-              <button type="submit" class="btn btn-pl-primary px-5 py-2 d-flex align-items-center gap-2 shadow text-white rounded font-heading" style="background: var(--pl-brown-700);">
+            <div class="d-flex justify-content-end gap-2 gap-lg-3 pt-3 border-top">
+              <a href="laboratorio.html" class="btn btn-pl-secondary px-4">Cancelar</a>
+              <button type="submit" class="btn btn-pl-primary px-4 px-lg-5 d-flex align-items-center gap-2">
                 <span class="material-symbols-outlined fs-5">save</span>
-                <span>Salvar Experimento no Livro</span>
+                <span id="btnSalvarTexto">Salvar Experimento</span>
               </button>
             </div>
           </form>
@@ -453,7 +325,10 @@
       </div>
     </div>
 
-    <!-- Bootstrap 5.3 Bundle JS Local -->
-    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Dependências via CDN + scripts da página -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script type="module" src="js/pages/novo-experimento.js"></script>
   </body>
 </html>

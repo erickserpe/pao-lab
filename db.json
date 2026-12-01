@@ -1,0 +1,72 @@
+{
+  "experimentos": [
+    {
+      "id": 1,
+      "nome": "Sourdough Rústico 78%",
+      "categoria": "Sourdough",
+      "data": "25/08/2026",
+      "farinhaId": 1,
+      "farinha_g": 500,
+      "hidratacao_pct": 78,
+      "fermentacao_horas": 18,
+      "levain_pct": 20,
+      "clima": { "temperatura": 19.5, "umidade": 82, "cidade": "Guarapuava - PR" },
+      "avaliacao": { "geral": 5, "miolo": 5, "crosta": 4 },
+      "observacoes": "Autólise de 45 min, 4 dobras a cada 30 min e fermentação final a frio por 14h em banneton oval.",
+      "favorito": true
+    },
+    {
+      "id": 2,
+      "nome": "Baguete Traditionnelle",
+      "categoria": "Baguete",
+      "data": "02/09/2026",
+      "farinhaId": 2,
+      "farinha_g": 1000,
+      "hidratacao_pct": 72,
+      "fermentacao_horas": 14,
+      "levain_pct": 10,
+      "clima": { "temperatura": 21, "umidade": 70, "cidade": "Guarapuava - PR" },
+      "avaliacao": { "geral": 5, "miolo": 4, "crosta": 5 },
+      "observacoes": "Poolish de 12h. Pestons bem tensionados e vapor nos primeiros 15 minutos.",
+      "favorito": false
+    },
+    {
+      "id": 3,
+      "nome": "Focaccia Alta com Alecrim",
+      "categoria": "Focaccia",
+      "data": "10/09/2026",
+      "farinhaId": 3,
+      "farinha_g": 800,
+      "hidratacao_pct": 82,
+      "fermentacao_horas": 24,
+      "levain_pct": 15,
+      "clima": { "temperatura": 24, "umidade": 65, "cidade": "Curitiba - PR" },
+      "avaliacao": { "geral": 4, "miolo": 5, "crosta": 4 },
+      "observacoes": "Muito azeite na assadeira. Alveolagem aberta, base crocante.",
+      "favorito": true
+    },
+    {
+      "id": 4,
+      "nome": "Ciabatta com Biga 80%",
+      "categoria": "Ciabatta",
+      "data": "20/09/2026",
+      "farinhaId": 4,
+      "farinha_g": 600,
+      "hidratacao_pct": 80,
+      "fermentacao_horas": 16,
+      "levain_pct": 25,
+      "clima": { "temperatura": 23, "umidade": 74, "cidade": "Guarapuava - PR" },
+      "avaliacao": { "geral": 4, "miolo": 4, "crosta": 4 },
+      "observacoes": "Massa difícil de manusear, usar mais farinha na bancada.",
+      "favorito": false
+    }
+  ],
+  "farinhas": [
+    { "id": 1, "nome": "Anaconda Tipo 1", "proteina_pct": 12.5 },
+    { "id": 2, "nome": "Francesa T65", "proteina_pct": 11.8 },
+    { "id": 3, "nome": "Italiana 00 Molino Grassi", "proteina_pct": 12 },
+    { "id": 4, "nome": "Manitoba W380", "proteina_pct": 14.5 },
+    { "id": 5, "nome": "Integral Orgânica em Pedra", "proteina_pct": 13 },
+    { "id": 6, "nome": "Centeio Integral", "proteina_pct": 9 }
+  ]
+}
